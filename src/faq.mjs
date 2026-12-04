@@ -26,6 +26,8 @@ export function faqList(lang, which = "general") {
       t("تُحسب الفاتورة على العدد الفعلي. زِد أو قلِّل في أي وقت، ويظهر الفرق في الفاتورة التالية. وإذا تجاوز عدد موظفيك 10 تنتقل من السعر لكل موقع إلى السعر لكل موظف.", "You're billed for your actual numbers. Add or remove people anytime; the difference shows on your next invoice. Once you pass 10 employees you move from per-location to per-employee pricing.")],
     [t("هل يوجد عقد أو التزام؟", "Is there a contract?"),
       t("لا. يمكنك إلغاء الاشتراك الشهري في أي وقت. وإذا دفعت سنويًا تحصل على خصم 30% على السنة الأولى.", "No. Monthly billing can be cancelled anytime. Pay yearly and get 30% off your first year.")],
+    [t("هل يمكنني استرداد ما دفعته؟", "Can I get my money back?"),
+      t("نعم. إن لم تكن راضيًا عن الخدمة، ألغِ اشتراكك خلال 30 يومًا من بدايته واطلب الاسترداد من صفحة التواصل، ونعيد إليك المبلغ الذي دفعته كاملًا.", "Yes. If you're not satisfied, cancel within 30 days of the start of your subscription and ask for a refund from the contact page. We refund everything you paid.")],
     [t("مَن يُحتسب «موظفًا»؟", "Who counts as an employee?"),
       t("من 11 موظفًا: كل موظف مسجَّل في Rosterzo ويُسجَّل في الشفتات، أما المواقع والعملاء ومشرفوك فلا يُحتسبون. حتى 10 موظفين: يُحتسب السعر بعدد المواقع لا بعدد الموظفين.", "From 11 employees: anyone in Rosterzo who gets scheduled into shifts — locations, clients and your office staff don't count. Up to 10 employees: you're priced by the number of locations, not people.")],
   ];

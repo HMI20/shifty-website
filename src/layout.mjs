@@ -1,5 +1,6 @@
 import { SITE_URL, APP_URL, SIGNUP_URL, DEMO_URL } from "./config.mjs";
 import { NL, NL_PATTERNS } from "./nl.mjs";
+import { SECTORS, sectorPath } from "./sectors.mjs";
 
 // Changes on every build so browsers fetch the new CSS/JS instead of a cached copy.
 const V = Date.now().toString(36);
@@ -34,10 +35,12 @@ export const logo = (size = 34) => `
 
 const OG_LOCALE = { ar: "ar_AR", en: "en_GB", nl: "nl_NL" };
 
-export function page({ lang, path, title, description, body, active = "", jsonLd = [] }) {
+// langs: the languages this page exists in (the Dutch sector pages are Dutch only).
+export function page({ lang, path, title, description, body, active = "", jsonLd = [], langs = LANGS }) {
   const t = tr(lang);
   const others = LANGS.filter((l) => l !== lang);
-  const langLinks = (cls = "") => others.map((o) => `<a${cls} href="${href(o, path)}" hreflang="${o}" lang="${o}">${LANG_NAMES[o]}</a>`).join("");
+  // A page that doesn't exist in the other language links to that language's home page.
+  const langLinks = (cls = "") => others.map((o) => `<a${cls} href="${href(o, langs.includes(o) ? path : "/")}" hreflang="${o}" lang="${o}">${LANG_NAMES[o]}</a>`).join("");
   const nav = [
     ["features", "/#features", t("المميزات", "Features")],
     ["pricing", "/pricing/", t("الأسعار", "Pricing")],
@@ -55,8 +58,7 @@ export function page({ lang, path, title, description, body, active = "", jsonLd
 <title>${fullTitle}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE_URL}${href(lang, path)}">
-${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${href(l, path)}">`).join("\n")}
-<link rel="alternate" hreflang="x-default" href="${SITE_URL}${href("en", path)}">
+${langs.length > 1 ? langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${href(l, path)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${SITE_URL}${href("en", path)}">` : ""}
 <meta property="og:site_name" content="Rosterzo">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 ${jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
@@ -112,6 +114,10 @@ ${body}
       <a href="${DEMO_URL}" target="_blank" rel="noopener">${t("العرض المباشر", "Live demo")}</a>
       <a href="${APP_URL}">${t("الدخول إلى البرنامج", "Log in")}</a>
     </div>
+    ${lang === "nl" ? `<div>
+      <h4>Sectoren</h4>
+      ${SECTORS.map((s) => `<a href="/nl${sectorPath(s)}">${s.title}</a>`).join("\n      ")}
+    </div>` : ""}
     <div>
       <h4>${t("الشركة", "Company")}</h4>
       <a href="${href(lang, "/contact/")}">${t("تواصل معنا", "Contact")}</a>

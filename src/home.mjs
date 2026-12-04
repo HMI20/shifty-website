@@ -3,6 +3,7 @@ import { SIGNUP_URL, DEMO_URL } from "./config.mjs";
 import { boardDemo, hotelDemo, rulesDemo, hoursDemo, imageDemo, syncDemo } from "./demos.mjs";
 import { pricingCards, money, PRICE, SMALL_PRICE, SMALL_MAX } from "./plans.mjs";
 import { faq } from "./faq.mjs";
+import { SECTORS, sectorPath } from "./sectors.mjs";
 
 export function home(lang) {
   const t = tr(lang);
@@ -70,6 +71,7 @@ export function home(lang) {
       </div>
       <ul class="hero-trust">
         <li>✓ ${t("دون بطاقة ائتمان", "No credit card")}</li>
+        <li>✓ ${t("ضمان استرداد خلال 30 يومًا", "30-day money-back guarantee")}</li>
         <li>✓ ${t("يعمل على الهاتف", "Works on your phone")}</li>
         <li>✓ ${t("بياناتك في أوروبا", "Data hosted in the EU")}</li>
         <li>✓ ${t("العربية • English • Nederlands", "English • Nederlands • عربي")}</li>
@@ -124,7 +126,11 @@ export function home(lang) {
         ["🏨", t("الفنادق والمطاعم", "Hotels & restaurants"),
           t("عطلة نهاية أسبوع مزدحمة وأيام هادئة، والأعداد تتغير كل أسبوع.", "Busy weekends, quiet weekdays, and headcounts that change every week."),
           t("عدد لكل شفت يتغير أسبوعيًا، وصورة الجدول تُرسل إلى الفريق عبر واتساب.", "A headcount per shift that changes weekly, and the schedule image goes to the team on WhatsApp.")],
-      ].map(([i, name, pain, fix]) => `<article class="sector-card"><span>${i}</span><h3>${name}</h3><p class="sc-pain">${pain}</p><p class="sc-fix">✓ ${fix}</p></article>`).join("")}
+      ].map(([i, name, pain, fix]) => {
+        // The Dutch site has a page per sector.
+        const more = lang === "nl" && SECTORS.find((s) => s.icon === i);
+        return `<article class="sector-card"><span>${i}</span><h3>${name}</h3><p class="sc-pain">${pain}</p><p class="sc-fix">✓ ${fix}</p>${more ? `<a class="sc-more" href="/nl${sectorPath(more)}">${more.title} →</a>` : ""}</article>`;
+      }).join("")}
     </div>
   </div>
 </section>

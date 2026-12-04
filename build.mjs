@@ -6,6 +6,7 @@ import { page, tr, logo, href, LANGS, missingNl } from "./src/layout.mjs";
 import { SITE_URL, APP_URL, DEMO_URL } from "./src/config.mjs";
 import { faqList } from "./src/faq.mjs";
 import { PRICE, SMALL_PRICE } from "./src/plans.mjs";
+import { SECTORS, sectorPath, sectorPage, sectorFaqLd } from "./src/sectors.mjs";
 import { home } from "./src/home.mjs";
 import { pricing, contact, call, template, privacy, terms, notFound } from "./src/pages.mjs";
 
@@ -53,6 +54,9 @@ for (const lang of LANGS) {
     write(file, page({ lang, path: r.path, title: r.title(t), description: r.desc(t), active: r.active, body: r.render(lang), jsonLd: jsonLdFor(lang, r, r.desc(t)) }));
   }
 }
+// Dutch-only sector pages
+for (const s of SECTORS)
+  write("nl" + sectorPath(s) + "index.html", page({ lang: "nl", langs: ["nl"], path: sectorPath(s), title: s.title, description: s.description, body: sectorPage(s), jsonLd: [appLd("nl", s.description), sectorFaqLd(s)] }));
 write("404.html", page({ lang: "ar", path: "/", title: "404", description: "", body: notFound("ar") }));
 write("en/404.html", page({ lang: "en", path: "/", title: "404", description: "", body: notFound("en") }));
 write("nl/404.html", page({ lang: "nl", path: "/", title: "404", description: "", body: notFound("nl") }));
@@ -82,6 +86,7 @@ write("llms.txt", `# Rosterzo
 - Up to 10 employees: ${SMALL_PRICE} per location per month.
 - From 11 employees: ${PRICE} per employee per month.
 - 30% off the first year when paying yearly. 7-day free trial, no credit card. No long contract; monthly billing can be cancelled anytime.
+- 30-day money-back guarantee: cancel within 30 days of the start of the first paid subscription and get a full refund.
 
 ## Links
 - [Website (Nederlands)](${SITE_URL}/nl/)
@@ -93,6 +98,6 @@ write("llms.txt", `# Rosterzo
 - [Free Excel shift schedule template](${SITE_URL}/en/template/)
 - [Contact](${SITE_URL}/en/contact/)
 `);
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.flatMap((r) => LANGS.map((l) => href(l, r.path))).map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...routes.flatMap((r) => LANGS.map((l) => href(l, r.path))), ...SECTORS.map((s) => "/nl" + sectorPath(s))].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("_headers", `/assets/*\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n`);
-console.log("built", routes.length * LANGS.length + LANGS.length, "pages into", out);
+console.log("built", routes.length * LANGS.length + LANGS.length + SECTORS.length, "pages into", out);

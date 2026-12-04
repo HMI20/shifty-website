@@ -42,6 +42,10 @@ export function pricingCards(lang) {
   const t = tr(lang);
   const m = (n) => money(lang, n);
   return `
+  <ul class="promo">
+    <li>🎉 <b>${t("خصم 30% على السنة الأولى", "30% off your first year")}</b> ${t("عند الدفع السنوي", "when you pay yearly")}</li>
+    <li>🛡️ <b>${t("ضمان استرداد كامل خلال 30 يومًا", "30-day money-back guarantee")}</b> ${t("إن لم تكن راضيًا عن الخدمة", "if you're not satisfied")}</li>
+  </ul>
   <div class="billing-toggle" role="group" aria-label="${t("دورة الدفع", "Billing period")}">
     <button type="button" data-billing="monthly" aria-pressed="true">${t("شهري", "Monthly")}</button>
     <button type="button" data-billing="yearly" aria-pressed="false">${t("سنوي", "Yearly")} <span class="save">${t("خصم 30% في السنة الأولى", "30% off year one")}</span></button>

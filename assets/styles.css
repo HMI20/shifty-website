@@ -37,7 +37,7 @@ h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
 .btn:active, .btn:hover:active { transform: scale(.97); transition-duration: .08s; }
 .btn-sm { padding: 7px 14px; font-size: 14px; border-radius: 10px; }
 .btn-lg { padding: 14px 26px; font-size: 17px; }
-.btn-block { width: 100%; }
+.btn-block { width: 100%; white-space: normal; text-align: center; }
 .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-d)); color: #fff; box-shadow: 0 8px 24px -8px rgba(43, 92, 255, .7); }
 .btn-primary:hover { box-shadow: 0 12px 28px -8px rgba(43, 92, 255, .8); }
 .btn-glass { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .25); }
@@ -472,7 +472,7 @@ th.us { background: var(--blue-d); color: #fff; }
 .total s, .cmp s { color: var(--muted); font-weight: 400; unicode-bidi: isolate; }
 .big-co { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 900px; margin: 20px auto 0; background: #fff; border: 1px dashed #b9c6e6; border-radius: 16px; padding: 18px 22px; }
 @media (max-width: 760px) {
-  .plans.one .plan { grid-template-columns: 1fr; padding: 28px 20px; gap: 20px; }
+  .plans.one .plan { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; gap: 20px; }
   .plan-side { border: 0; border-top: 1px solid var(--border); padding: 20px 0 0; }
   .big-co { flex-direction: column; align-items: stretch; text-align: center; }
 }
@@ -486,11 +486,11 @@ th.us { background: var(--blue-d); color: #fff; }
 @media (max-width: 700px) { .ind-grid { grid-template-columns: repeat(2, 1fr); } }
 
 /* Pricing: the two prices side by side; the one that applies to the chosen headcount is lit. */
-.tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .tier { border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; opacity: .6; transition: opacity .15s, border-color .15s, background .15s; }
 .tier.on { border-color: var(--blue); background: var(--blue-soft); opacity: 1; }
 .tier small { font-weight: 700; color: var(--text); }
-.tier b { font-size: 38px; line-height: 1.1; unicode-bidi: isolate; }
+.tier b { font-size: clamp(26px, 8vw, 38px); line-height: 1.1; unicode-bidi: isolate; white-space: nowrap; }
 .tier span { color: var(--muted); font-size: 13px; }
 .calc[hidden] { display: none; }
 
@@ -511,7 +511,7 @@ th.us { background: var(--blue-d); color: #fff; }
 .region-chips li { background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-weight: 600; }
 .helpers { padding: 56px 0 8px; }
 .helpers-in { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.helper-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.helper-card { min-width: 0; background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .helper-card span { font-size: 32px; }
 .helper-card h3 { font-size: 21px; margin: 0; }
 .helper-card p { color: var(--muted); margin: 0 0 6px; }
@@ -519,7 +519,35 @@ th.us { background: var(--blue-d); color: #fff; }
 .side-card .ticks { margin: 0; }
 @media (max-width: 1000px) { .sector-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 800px) {
-  .regions-in, .helpers-in { grid-template-columns: 1fr; }
+  .regions-in, .helpers-in { grid-template-columns: minmax(0, 1fr); }
+  .helper-card .btn { white-space: normal; text-align: center; }
   .regions-in { padding: 22px; }
 }
 @media (max-width: 520px) { .sector-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Dutch sector pages ---------- */
+.pain-grid.four { grid-template-columns: repeat(4, 1fr); }
+.sc-more { margin-top: 10px; font-weight: 700; color: var(--blue); text-decoration: none; font-size: 15px; }
+.sc-more:hover { text-decoration: underline; }
+.sector-fixes { padding: 64px 0 24px; }
+.fix-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; counter-reset: fix; }
+.fix-list li { background: #fff; border: 1px solid var(--border); border-radius: var(--r); padding: 22px 24px; padding-inline-start: 72px; position: relative; box-shadow: var(--shadow); counter-increment: fix; }
+.fix-list li::before { content: counter(fix); position: absolute; inset-inline-start: 20px; top: 22px; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-d)); }
+.fix-list h3 { font-size: 19px; margin: 0 0 6px; }
+.fix-list p { margin: 0; color: var(--muted); }
+.sector-price { padding: 32px 0 8px; }
+.sector-more { padding: 40px 0 64px; }
+.sector-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+.sector-links a { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-weight: 600; text-decoration: none; color: var(--text); display: flex; gap: 10px; align-items: center; box-shadow: var(--shadow); }
+.sector-links a:hover { border-color: var(--blue); color: var(--blue); }
+.sector-links span { font-size: 24px; }
+@media (max-width: 1000px) { .pain-grid.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 800px) { .sector-links { grid-template-columns: 1fr; } .fix-list li { padding-inline-start: 64px; } }
+@media (max-width: 520px) { .pain-grid.four { grid-template-columns: 1fr; } }
+/* Dutch button texts are longer: let them wrap on phones instead of widening the page */
+@media (max-width: 520px) { .btn-lg { white-space: normal; text-align: center; } .hero-copy { min-width: 0; } }
+
+/* discount and money-back guarantee above the price card */
+.promo { list-style: none; margin: 0 auto 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.promo li { background: #ecfdf3; border: 1px solid #bbf7d0; color: #14532d; border-radius: 999px; padding: 8px 16px; font-size: 15px; }
+@media (max-width: 520px) { .promo li { border-radius: 14px; width: 100%; text-align: center; } }

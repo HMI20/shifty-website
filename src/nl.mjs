@@ -384,5 +384,12 @@ export const NL = {
  "Liability": "Aansprakelijkheid",
  "We do our best to keep the service running and your data safe, but it is provided “as is”. These terms may be updated; we'll tell you about important changes.": "Wij doen ons best om de dienst beschikbaar en uw gegevens veilig te houden, maar de dienst wordt geleverd “zoals die is”. Deze voorwaarden kunnen worden bijgewerkt; belangrijke wijzigingen laten wij u weten.",
  "This page doesn't exist.": "Deze pagina bestaat niet.",
- "Back home": "Terug naar home"
+ "Back home": "Terug naar home",
+ "30% off your first year": "30% korting op uw eerste jaar",
+ "when you pay yearly": "bij jaarlijkse betaling",
+ "30-day money-back guarantee": "30 dagen niet-goed-geld-teruggarantie",
+ "if you're not satisfied": "als u niet tevreden bent",
+ "Can I get my money back?": "Kan ik mijn geld terugkrijgen?",
+ "Yes. If you're not satisfied, cancel within 30 days of the start of your subscription and ask for a refund from the contact page. We refund everything you paid.": "Ja. Bent u niet tevreden? Zeg dan binnen 30 dagen na de start van uw abonnement op en vraag via de contactpagina om terugbetaling. Wij betalen alles terug wat u hebt betaald.",
+ "If you're not satisfied with the service, you can cancel within 30 days of the start of your first paid subscription and ask for a refund through the contact page. We refund the full amount you paid for that subscription, whether monthly or yearly.": "Bent u niet tevreden over de dienst? Dan kunt u binnen 30 dagen na de start van uw eerste betaalde abonnement opzeggen en via de contactpagina om terugbetaling vragen. Wij betalen het volledige bedrag terug dat u voor dat abonnement hebt betaald, of dat nu maandelijks of jaarlijks is."
 };
