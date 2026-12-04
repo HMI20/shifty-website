@@ -46,11 +46,11 @@ export function home(lang) {
   ];
 
   const more = [
+    ["📱", t("حساب لكل موظف: جدوله وساعاته وأوقات توفره", "Employee accounts: schedule, hours and availability")],
     ["📋", t("نسخ الأسبوع الماضي", "Copy last week")],
     ["🗓️", t("قالب ثابت لكل موقع", "Fixed weekly templates")],
     ["⏰", t("مواعيد شفتات لكل موقع", "Shift times per location")],
     ["🚫", t("أوقات عدم التوفر", "Unavailable shifts")],
-    ["🎨", t("لون لكل موظف", "A colour per employee")],
     ["🔢", t("عدد شفتات كل موظف في الأسبوع", "Weekly shift count per person")],
     ["🖨️", t("طباعة الجدول", "Print the schedule")],
     ["🌙", t("ربط شفت الليل بالصباح", "Night-to-morning continuity")],
@@ -273,7 +273,7 @@ export function home(lang) {
   <div class="wrap">
     <h2 class="sec-title">${t("قريبًا", "Coming soon")}</h2>
     <div class="road-grid">
-      <div><span>📱</span>${t("تطبيق للموظفين لعرض شفتاتهم", "An app for employees to see their shifts")}</div>
+      <div><span>💳</span>${t("الدفع الإلكتروني بالبطاقة", "Online card payment")}</div>
       <div><span>✉️</span>${t("بريد إلكتروني أسبوعي لكل موظف بجدوله", "A weekly email to every employee")}</div>
       <div><span>👥</span>${t("مشرفون بصلاحيات", "Supervisors with roles")}</div>
     </div>
