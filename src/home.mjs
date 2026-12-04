@@ -107,6 +107,43 @@ export function home(lang) {
   </div>
 </section>
 
+<section class="sectors">
+  <div class="wrap">
+    <h2 class="sec-title">${t("أين يتعطل العمل في قطاعك؟", "Where does the work get stuck in your sector?")}</h2>
+    <div class="sector-grid">
+      ${[
+        ["🏥", t("الرعاية الصحية والعيادات", "Healthcare & clinics"),
+          t("شفتات على مدار الساعة، وتغييرات في اللحظة الأخيرة، ولا مجال لخطأ في التغطية.", "Shifts around the clock, last-minute changes, and no room for a gap in cover."),
+          t("حتى 4 شفتات في اليوم لكل موقع، وأوقات توفر كل موظف، ومنع تلقائي لأي تعارض.", "Up to 4 shifts a day per site, each employee's availability, and clashes blocked automatically.")],
+        ["👥", t("شركات التوظيف", "Staffing agencies"),
+          t("كل عميل يرسل طلباته بطريقة مختلفة، ويغيّرها بعد إرسالها.", "Every client sends requests differently, then changes them afterwards."),
+          t("رابط خاص لكل عميل يحدد فيه ما يحتاجه، وأي تعديل بعد الإرسال ينتظر موافقتك.", "A private link per client to say what they need, and any change after sending waits for your approval.")],
+        ["🧹", t("النظافة والخدمات", "Cleaning & facilities"),
+          t("مواقع كثيرة صغيرة، وساعات قليلة في كل موقع، وفاتورة لكل عميل.", "Many small sites, a few hours at each, and an invoice per client."),
+          t("جدول أسبوعي ثابت لكل موقع، وساعات كل موقع جاهزة للتنزيل دون أسماء الموظفين.", "A fixed weekly schedule per site, and each site's hours ready to download without employee names.")],
+        ["🏨", t("الفنادق والمطاعم", "Hotels & restaurants"),
+          t("عطلة نهاية أسبوع مزدحمة وأيام هادئة، والأعداد تتغير كل أسبوع.", "Busy weekends, quiet weekdays, and headcounts that change every week."),
+          t("عدد لكل شفت يتغير أسبوعيًا، وصورة الجدول تُرسل إلى الفريق عبر واتساب.", "A headcount per shift that changes weekly, and the schedule image goes to the team on WhatsApp.")],
+      ].map(([i, name, pain, fix]) => `<article class="sector-card"><span>${i}</span><h3>${name}</h3><p class="sc-pain">${pain}</p><p class="sc-fix">✓ ${fix}</p></article>`).join("")}
+    </div>
+  </div>
+</section>
+
+<section class="regions">
+  <div class="wrap regions-in">
+    <div>
+      <h2 class="sec-title">${t("من الشرق الأوسط إلى أوروبا", "From the Middle East to Europe")}</h2>
+      <p>${t("لدى فريقنا عملاء في المملكة العربية السعودية ومصر، وقد بنينا أنظمة لعيادات ومستشفيات ومصانع. نضع هذه الخبرة اليوم في Rosterzo لشركات هولندا وأوروبا.", "Our team has customers in Saudi Arabia and Egypt, and has built systems for clinics, hospitals and factories. We bring that experience to Rosterzo for companies in the Netherlands and Europe.")}</p>
+    </div>
+    <ul class="region-chips">
+      <li>🇸🇦 ${t("السعودية", "Saudi Arabia")}</li>
+      <li>🇪🇬 ${t("مصر", "Egypt")}</li>
+      <li>🏥 ${t("عيادات ومستشفيات", "Clinics & hospitals")}</li>
+      <li>🏭 ${t("مصانع", "Factories")}</li>
+    </ul>
+  </div>
+</section>
+
 <section class="pain">
   <div class="wrap">
     <h2 class="sec-title">${t("ما زلت تُعدّ الجدول على Excel وواتساب؟", "Still scheduling with spreadsheets and WhatsApp?")}</h2>
@@ -207,6 +244,23 @@ export function home(lang) {
   </div>
 </section>
 
+<section class="helpers">
+  <div class="wrap helpers-in">
+    <article class="helper-card">
+      <span>📞</span>
+      <h3>${t("تفضّل أن تتحدث إلينا أولًا؟", "Prefer to talk to someone first?")}</h3>
+      <p>${t("احجز مكالمة مجانية مدتها 15 دقيقة. نعرض لك Rosterzo على حالتك ونجيب عن أسئلتك، دون أي التزام.", "Book a free 15-minute call. We show you Rosterzo on your own case and answer your questions. No obligation.")}</p>
+      <a class="btn btn-primary" href="${href(lang, "/call/")}">${t("احجز مكالمة 15 دقيقة", "Book a 15-minute call")}</a>
+    </article>
+    <article class="helper-card">
+      <span>📊</span>
+      <h3>${t("قالب جدول شفتات Excel مجاني", "Free Excel shift schedule template")}</h3>
+      <p>${t("لست مستعدًا للبرنامج بعد؟ نزّل قالبنا لجدول الأسبوع: موظفون وأيام وشفتات ومجموع الساعات لكل موظف.", "Not ready for software yet? Download our weekly schedule template: employees, days, shifts and total hours per employee.")}</p>
+      <a class="btn btn-ghost" href="${href(lang, "/template/")}">${t("نزّل القالب مجانًا", "Download the free template")}</a>
+    </article>
+  </div>
+</section>
+
 <section class="pricing-teaser" id="pricing">
   <div class="wrap">
     <h2 class="sec-title">${t("سعر بسيط يناسب حجم شركتك.", "Simple pricing that fits your size.")}</h2>
@@ -239,7 +293,7 @@ export function home(lang) {
     <p>${t("جرّب Rosterzo مجانًا لمدة أسبوع. إن أعجبك فتواصل معنا، وإن لم يعجبك فلن تدفع شيئًا.", "Try Rosterzo free for a week. Like it? Talk to us. Don't? You pay nothing.")}</p>
     <div class="hero-ctas center">
       <a class="btn btn-primary btn-lg" href="${SIGNUP_URL}">${t("ابدأ تجربتك المجانية", "Start your free trial")}</a>
-      <a class="btn btn-glass btn-lg" href="${href(lang, "/contact/")}?topic=demo">${t("احجز عرضًا مع فريقنا", "Book a demo with us")}</a>
+      <a class="btn btn-glass btn-lg" href="${href(lang, "/call/")}">${t("احجز مكالمة 15 دقيقة", "Book a 15-minute call")}</a>
     </div>
   </div>
 </section>`;

@@ -1,13 +1,27 @@
 import { SITE_URL, APP_URL, SIGNUP_URL, DEMO_URL } from "./config.mjs";
+import { NL, NL_PATTERNS } from "./nl.mjs";
 
 // Changes on every build so browsers fetch the new CSS/JS instead of a cached copy.
 const V = Date.now().toString(36);
 
-// Picks the Arabic or English text for the page being built.
-export const tr = (lang) => (ar, en) => (lang === "ar" ? ar : en);
+export const LANGS = ["ar", "en", "nl"];
+const LANG_NAMES = { ar: "العربية", en: "English", nl: "Nederlands" };
 
-// "/pricing/" -> "/en/pricing/" and back.
-export const href = (lang, path) => (lang === "ar" ? path : "/en" + path);
+// Picks the text for the page being built. Dutch is looked up by the English text in
+// nl.mjs; an English text with no Dutch entry is collected here and fails the build.
+export const missingNl = new Set();
+export const tr = (lang) => (ar, en) => {
+  if (lang === "ar") return ar;
+  if (lang === "en") return en;
+  if (en in NL) return NL[en];
+  const rule = NL_PATTERNS.find(([re]) => re.test(en));
+  if (rule) return en.replace(rule[0], rule[1]);
+  missingNl.add(en);
+  return en;
+};
+
+// "/pricing/" -> "/en/pricing/" or "/nl/pricing/" (Arabic is at the root).
+export const href = (lang, path) => (lang === "ar" ? path : `/${lang}${path}`);
 
 export const logo = (size = 34) => `
 <svg class="logo-mark" width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
@@ -20,7 +34,8 @@ export const logo = (size = 34) => `
 
 export function page({ lang, path, title, description, body, active = "" }) {
   const t = tr(lang);
-  const other = lang === "ar" ? "en" : "ar";
+  const others = LANGS.filter((l) => l !== lang);
+  const langLinks = (cls = "") => others.map((o) => `<a${cls} href="${href(o, path)}" hreflang="${o}" lang="${o}">${LANG_NAMES[o]}</a>`).join("");
   const nav = [
     ["features", "/#features", t("المميزات", "Features")],
     ["pricing", "/pricing/", t("الأسعار", "Pricing")],
@@ -38,8 +53,7 @@ export function page({ lang, path, title, description, body, active = "" }) {
 <title>${fullTitle}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE_URL}${href(lang, path)}">
-<link rel="alternate" hreflang="ar" href="${SITE_URL}${href("ar", path)}">
-<link rel="alternate" hreflang="en" href="${SITE_URL}${href("en", path)}">
+${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${href(l, path)}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${SITE_URL}${href("ar", path)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${fullTitle}">
@@ -63,7 +77,7 @@ export function page({ lang, path, title, description, body, active = "" }) {
       ${nav.map(([k, p, label]) => `<a href="${link(p)}"${ext(p)}${k === active ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
     </nav>
     <div class="nav-actions">
-      <a class="lang" href="${href(other, path)}" hreflang="${other}" lang="${other}">${lang === "ar" ? "English" : "العربية"}</a>
+      ${langLinks(' class="lang"')}
       <a class="nav-login" href="${APP_URL}">${t("دخول", "Log in")}</a>
       <a class="btn btn-primary btn-sm" href="${SIGNUP_URL}">${t("ابدأ مجانًا", "Start free")}</a>
       <button class="menu-btn" aria-label="${t("القائمة", "Menu")}" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
@@ -72,7 +86,7 @@ export function page({ lang, path, title, description, body, active = "" }) {
   <nav class="mnav" id="mnav" hidden>
     ${nav.map(([, p, label]) => `<a href="${link(p)}"${ext(p)}>${label}</a>`).join("")}
     <a href="${APP_URL}">${t("الدخول إلى البرنامج", "Log in to the app")}</a>
-    <a href="${href(other, path)}" lang="${other}">${lang === "ar" ? "English" : "العربية"}</a>
+    ${langLinks()}
     <a class="btn btn-primary" href="${SIGNUP_URL}">${t("ابدأ تجربتك المجانية — 7 أيام", "Start your 7-day free trial")}</a>
   </nav>
 </header>
@@ -96,7 +110,8 @@ ${body}
     <div>
       <h4>${t("الشركة", "Company")}</h4>
       <a href="${href(lang, "/contact/")}">${t("تواصل معنا", "Contact")}</a>
-      <a href="${href(lang, "/contact/")}?topic=demo">${t("احجز عرضًا", "Book a demo")}</a>
+      <a href="${href(lang, "/call/")}">${t("احجز مكالمة 15 دقيقة", "Book a 15-minute call")}</a>
+      <a href="${href(lang, "/template/")}">${t("قالب جدول Excel مجاني", "Free Excel schedule template")}</a>
       <a href="${href(lang, "/privacy/")}">${t("الخصوصية", "Privacy")}</a>
       <a href="${href(lang, "/terms/")}">${t("الشروط", "Terms")}</a>
     </div>

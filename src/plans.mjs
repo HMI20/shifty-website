@@ -19,7 +19,8 @@ const SMALL_YEARLY = yearly(SMALL_PRICE);
 
 export const money = (lang, n) => {
   const s = Number.isInteger(n) ? String(n) : n.toFixed(2);
-  return lang === "ar" ? `${s}€` : `€${s}`;
+  // Dutch writes "€ 49,99"
+  return lang === "ar" ? `${s}€` : lang === "nl" ? `€ ${s.replace(".", ",")}` : `€${s}`;
 };
 
 export function included(lang) {

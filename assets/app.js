@@ -3,7 +3,8 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const ar = document.documentElement.lang === "ar";
+  const lang = document.documentElement.lang;
+  const ar = lang === "ar", nl = lang === "nl";
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -24,8 +25,9 @@
 
   // ---------- pricing: monthly / yearly and the per-employee total ----------
   const money = (n) => {
-    const v = Number.isInteger(n) ? n.toLocaleString("en") : n.toLocaleString("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return ar ? `${v}€` : `€${v}`;
+    const loc = nl ? "nl" : "en";
+    const v = Number.isInteger(n) ? n.toLocaleString(loc) : n.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return ar ? `${v}€` : nl ? `€ ${v}` : `€${v}`;
   };
   $$("[data-price]").forEach((box) => {
     const scope = box.parentElement;
@@ -80,6 +82,8 @@
       const x = Math.round((saved / cost) * 10) / 10;
       $('[data-res="plan"]', roi).textContent = ar
         ? (small ? `Rosterzo لموقع واحد (حتى 10 موظفين) بسعر ${money(cost)} شهريًا` : `Rosterzo لـ ${v.employees} موظف بسعر ${money(cost)} شهريًا`) + (x >= 1 ? ` — أي أن ما ستوفّره نحو ${x} أضعاف التكلفة.` : ".")
+        : nl
+        ? (small ? `Rosterzo voor één locatie (tot 10 medewerkers) kost ${money(cost)} per maand` : `Rosterzo voor ${v.employees} medewerkers kost ${money(cost)} per maand`) + (x >= 1 ? ` — u bespaart ongeveer ${x}× de kosten.` : ".")
         : (small ? `Rosterzo for one location (up to 10 employees) is ${money(cost)}/month` : `Rosterzo for ${v.employees} employees is ${money(cost)}/month`) + (x >= 1 ? ` — you'd save about ${x}× the cost.` : ".");
     };
     roi.addEventListener("input", update);
@@ -87,10 +91,13 @@
   }
 
   // ---------- contact form -> Supabase leads ----------
+  // The contact form, and the short ones (call, template): data-note and [data-extra] fields
+  // go in front of the message, and data-download shows a download link once sent.
   const form = $("[data-lead]");
   if (form) {
     const topic = new URLSearchParams(location.search).get("topic");
-    if (topic && form.topic.querySelector(`option[value="${CSS.escape(topic)}"]`)) form.topic.value = topic;
+    if (topic && form.topic.querySelector?.(`option[value="${CSS.escape(topic)}"]`)) form.topic.value = topic;
+    const val = (name) => (form.elements[name]?.value ?? "").trim();
     const msg = $(".form-msg", form);
     const say = (key, cls = "") => { msg.textContent = msg.dataset[key]; msg.className = "form-msg " + cls; };
     form.addEventListener("submit", async (e) => {
@@ -98,9 +105,10 @@
       if (form.website.value) return say("ok", "ok"); // bots fill the hidden field
       const email = form.email.value.trim();
       if (!form.name.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !form.consent.checked) return say("invalid", "err");
+      const extra = [form.dataset.note, ...$$("[data-extra]", form).filter((el) => el.value).map((el) => `${el.dataset.extra}: ${el.value}`)].filter(Boolean).join(" | ");
       const body = {
-        name: form.name.value.trim(), company: form.company.value.trim(), email,
-        phone: form.phone.value.trim(), employees: form.employees.value, message: form.message.value.trim(),
+        name: val("name"), company: val("company"), email,
+        phone: val("phone"), employees: val("employees"), message: [extra, val("message")].filter(Boolean).join("\n").slice(0, 2000),
         topic: form.topic.value, lang: form.dataset.lang, page: location.pathname,
       };
       const btn = $("button[type=submit]", form);
@@ -115,6 +123,8 @@
         if (!res.ok) throw new Error(String(res.status));
         form.classList.add("sent");
         say("ok", "ok");
+        const dl = $(".dl-link", form);
+        if (dl) { dl.href = form.dataset.download; dl.hidden = false; }
       } catch {
         btn.disabled = false;
         say("err", "err");
@@ -173,7 +183,7 @@
     async hotel(root, alive) {
       const want = [2, 1, 1];
       const rows = $$("[data-mb]", root), steps = $$("[data-step]", root), toast = $("[data-toast]", root);
-      const closed = ar ? "مغلق" : "Closed", open = ar ? "مطلوب" : "Needed";
+      const closed = ar ? "مغلق" : nl ? "Gesloten" : "Closed", open = ar ? "مطلوب" : nl ? "Nodig" : "Needed";
       const reset = () => {
         steps.forEach((s) => (s.textContent = 0));
         rows.forEach((r) => { r.classList.remove("open"); $("em", r).textContent = closed; $("b", r).textContent = "0/0"; });
