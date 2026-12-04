@@ -1,6 +1,7 @@
 import { tr } from "./layout.mjs";
 
-export function faq(lang, which = "general") {
+/** The questions and answers as plain pairs (also used for the FAQ structured data). */
+export function faqList(lang, which = "general") {
   const t = tr(lang);
   const general = [
     [t("كيف تعمل التجربة المجانية؟", "How does the free trial work?"),
@@ -28,6 +29,10 @@ export function faq(lang, which = "general") {
     [t("مَن يُحتسب «موظفًا»؟", "Who counts as an employee?"),
       t("من 11 موظفًا: كل موظف مسجَّل في Rosterzo ويُسجَّل في الشفتات، أما المواقع والعملاء ومشرفوك فلا يُحتسبون. حتى 10 موظفين: يُحتسب السعر بعدد المواقع لا بعدد الموظفين.", "From 11 employees: anyone in Rosterzo who gets scheduled into shifts — locations, clients and your office staff don't count. Up to 10 employees: you're priced by the number of locations, not people.")],
   ];
-  const list = which === "billing" ? billing : general;
+  return which === "billing" ? billing : general;
+}
+
+export function faq(lang, which = "general") {
+  const list = faqList(lang, which);
   return `<div class="faq">${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`;
 }

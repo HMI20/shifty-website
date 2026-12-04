@@ -32,7 +32,9 @@ export const logo = (size = 34) => `
   <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#2b5cff"/><stop offset="1" stop-color="#1235a8"/></linearGradient></defs>
 </svg>`;
 
-export function page({ lang, path, title, description, body, active = "" }) {
+const OG_LOCALE = { ar: "ar_AR", en: "en_GB", nl: "nl_NL" };
+
+export function page({ lang, path, title, description, body, active = "", jsonLd = [] }) {
   const t = tr(lang);
   const others = LANGS.filter((l) => l !== lang);
   const langLinks = (cls = "") => others.map((o) => `<a${cls} href="${href(o, path)}" hreflang="${o}" lang="${o}">${LANG_NAMES[o]}</a>`).join("");
@@ -54,7 +56,10 @@ export function page({ lang, path, title, description, body, active = "" }) {
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE_URL}${href(lang, path)}">
 ${LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}${href(l, path)}">`).join("\n")}
-<link rel="alternate" hreflang="x-default" href="${SITE_URL}${href("ar", path)}">
+<link rel="alternate" hreflang="x-default" href="${SITE_URL}${href("en", path)}">
+<meta property="og:site_name" content="Rosterzo">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
+${jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n")}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${description}">

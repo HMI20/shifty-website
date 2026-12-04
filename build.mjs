@@ -3,7 +3,9 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { page, tr, logo, href, LANGS, missingNl } from "./src/layout.mjs";
-import { SITE_URL } from "./src/config.mjs";
+import { SITE_URL, APP_URL, DEMO_URL } from "./src/config.mjs";
+import { faqList } from "./src/faq.mjs";
+import { PRICE, SMALL_PRICE } from "./src/plans.mjs";
 import { home } from "./src/home.mjs";
 import { pricing, contact, call, template, privacy, terms, notFound } from "./src/pages.mjs";
 
@@ -21,11 +23,34 @@ const routes = [
   { path: "/terms/", render: terms, active: "", title: (t) => t("شروط الاستخدام", "Terms of use"), desc: (t) => t("شروط استخدام Rosterzo والتجربة المجانية.", "Rosterzo terms of use and free trial.") },
 ];
 
+// What search engines and AI assistants read about the product (schema.org).
+const strip = (html) => html.replace(/<[^>]+>/g, "");
+const faqLd = (lang, which) => ({
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: faqList(lang, which).map(([q, a]) => ({ "@type": "Question", name: strip(q), acceptedAnswer: { "@type": "Answer", text: strip(a) } })),
+});
+const appLd = (lang, description) => ({
+  "@context": "https://schema.org", "@type": "SoftwareApplication",
+  name: "Rosterzo", url: SITE_URL + href(lang, "/"), description, inLanguage: lang,
+  applicationCategory: "BusinessApplication", applicationSubCategory: "Employee scheduling software",
+  operatingSystem: "Web, iOS, Android (browser)", availableLanguage: ["nl", "en", "ar"],
+  offers: [
+    { "@type": "Offer", name: "Up to 10 employees, per location per month", price: String(SMALL_PRICE), priceCurrency: "EUR" },
+    { "@type": "Offer", name: "From 11 employees, per employee per month", price: String(PRICE), priceCurrency: "EUR" },
+    { "@type": "Offer", name: "7-day free trial", price: "0", priceCurrency: "EUR" },
+  ],
+});
+const orgLd = { "@context": "https://schema.org", "@type": "Organization", name: "Rosterzo", url: SITE_URL, logo: SITE_URL + "/assets/favicon.svg" };
+const jsonLdFor = (lang, r, description) =>
+  r.path === "/" ? [orgLd, appLd(lang, description), faqLd(lang, "general")]
+  : r.path === "/pricing/" ? [appLd(lang, description), faqLd(lang, "billing")]
+  : [];
+
 for (const lang of LANGS) {
   const t = tr(lang);
   for (const r of routes) {
     const file = href(lang, r.path).slice(1) + "index.html";
-    write(file, page({ lang, path: r.path, title: r.title(t), description: r.desc(t), active: r.active, body: r.render(lang) }));
+    write(file, page({ lang, path: r.path, title: r.title(t), description: r.desc(t), active: r.active, body: r.render(lang), jsonLd: jsonLdFor(lang, r, r.desc(t)) }));
   }
 }
 write("404.html", page({ lang: "ar", path: "/", title: "404", description: "", body: notFound("ar") }));
@@ -39,6 +64,35 @@ if (missingNl.size) {
 cpSync("assets", join(out, "assets"), { recursive: true });
 write("assets/favicon.svg", logo(40).replace('class="logo-mark" width="40" height="40" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""));
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+// A plain summary for AI assistants (llmstxt.org): what the product is, for whom, prices, links.
+write("llms.txt", `# Rosterzo
+
+> Rosterzo is online shift scheduling software (roostersoftware / personeelsplanning) for businesses that run on shifts: staffing agencies, healthcare and clinics, hotels and restaurants, cleaning and facilities, security, warehouses and retail. It is available in Dutch, English and Arabic, and data is stored in the EU.
+
+## What it does
+- Weekly schedule board per location: drag employees into shifts, or tap to fill on a phone.
+- Each location or client gets a private link to send how many people it needs per shift; changes after sending need the company's approval.
+- Blocks double bookings across locations, unavailable employees and overfilled shifts (enforced in the database).
+- 1 to 4 shifts a day per location, each with its own times; fixed weekly templates.
+- Monthly hours per employee and per location, with Excel download; early/late hour corrections.
+- Employee accounts: own schedule, hours and availability on a phone.
+- Schedule as an image to share on WhatsApp.
+
+## Pricing (EUR, excl. VAT)
+- Up to 10 employees: ${SMALL_PRICE} per location per month.
+- From 11 employees: ${PRICE} per employee per month.
+- 30% off the first year when paying yearly. 7-day free trial, no credit card. No long contract; monthly billing can be cancelled anytime.
+
+## Links
+- [Website (Nederlands)](${SITE_URL}/nl/)
+- [Website (English)](${SITE_URL}/en/)
+- [Pricing](${SITE_URL}/en/pricing/)
+- [Live demo, no signup](${DEMO_URL})
+- [Start a free trial](${APP_URL}/?signup)
+- [Book a free 15-minute call](${SITE_URL}/en/call/)
+- [Free Excel shift schedule template](${SITE_URL}/en/template/)
+- [Contact](${SITE_URL}/en/contact/)
+`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.flatMap((r) => LANGS.map((l) => href(l, r.path))).map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("_headers", `/assets/*\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n`);
 console.log("built", routes.length * LANGS.length + LANGS.length, "pages into", out);
