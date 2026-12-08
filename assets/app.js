@@ -244,6 +244,29 @@
       root.classList.add("replied"); await sleep(3000);
     },
 
+    async staff(root, alive) {
+      const tabs = $$("[data-st-tab]", root), views = $$("[data-st-view]", root);
+      const show = (i) => { tabs.forEach((x, j) => x.classList.toggle("on", i === j)); views.forEach((x, j) => x.classList.toggle("on", i === j)); };
+      const cards = $$(".st-shift", root), hours = $("[data-st-hours]", root), cell = $("[data-st-new]", root);
+      const toast = $("[data-st-toast]", root), sent = $("[data-st-sent]", root);
+      show(0);
+      cards.forEach((c) => c.classList.toggle("in", false));
+      hours.textContent = 0;
+      [cell, toast, sent].forEach((x, i) => x.classList.toggle(i ? "show" : "x", false));
+      if (reduce) { cards.forEach((c) => c.classList.add("in")); hours.textContent = 152; return; }
+      await sleep(600);
+      toast.classList.add("show"); await sleep(1200); toast.classList.toggle("show", false);
+      for (const c of cards) { if (!alive()) return; c.classList.add("in"); await sleep(450); }
+      await sleep(1400);
+      show(1);
+      for (let i = 1; i <= 20; i++) { if (!alive()) return; hours.textContent = Math.round((152 * i) / 20); await sleep(40); }
+      await sleep(1600);
+      show(2); await sleep(900);
+      if (!alive()) return;
+      cell.classList.add("x"); await sleep(500); sent.classList.add("show");
+      await sleep(2600);
+    },
+
     async sync(root, alive) {
       const [laptop, phone] = [$$(".laptop [data-sync]", root), $$(".phone [data-sync]", root)];
       const extra = $$(".sync-chips .chip", root);

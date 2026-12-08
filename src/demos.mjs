@@ -144,3 +144,41 @@ export function syncDemo(lang) {
     <div class="sync-chips" hidden>${chip(P[1])}${chip(P[3])}</div>
   </div>`;
 }
+
+// 7. Each employee opens their own account: own shifts, hours and availability.
+export function staffDemo(lang) {
+  const t = tr(lang);
+  const me = people(t)[0];
+  const d = days(t);
+  const mine = [
+    [d[0], t("فندق النيل", "Nile Hotel"), "07:00 – 15:00"],
+    [d[2], t("مطعم ليالي", "Layali Restaurant"), "12:00 – 17:00"],
+    [d[4], t("فندق النيل", "Nile Hotel"), "15:00 – 23:00"],
+  ];
+  const off = [[1, 2], [4, 0], [6, 1]];
+  return `<div class="demo demo-staff" data-demo="staff" role="img" aria-label="${t("الموظف يفتح حسابه ويرى شفتاته وساعاته", "An employee opens their account and sees their shifts and hours")}">
+    <div class="phone staff-phone">
+      <div class="phone-notch"></div>
+      <div class="st-head"><span class="st-av" style="--h:${me.h}">${me.n.slice(0, 1)}</span><div><b>${me.n}</b><small>Rosterzo</small></div></div>
+      <div class="st-toast" data-st-toast>🔔 ${t("جدول الأسبوع القادم جاهز", "Next week's schedule is ready")}</div>
+      <div class="st-tabs"><span data-st-tab="0" class="on">${t("جدولي", "My shifts")}</span><span data-st-tab="1">${t("ساعاتي", "My hours")}</span><span data-st-tab="2">${t("مواعيدي", "Availability")}</span></div>
+      <div class="st-view on" data-st-view="0">
+        ${mine.map(([day, place, time]) => `<div class="st-shift"><b>${day}</b><span>${place}</span><em dir="ltr">${time}</em></div>`).join("")}
+      </div>
+      <div class="st-view" data-st-view="1">
+        <div class="st-big"><b data-st-hours>0</b><small>${t("ساعة هذا الشهر", "hours this month")}</small></div>
+        ${[38, 40, 36, 38].map((h, i) => `<div class="st-week"><span>${t(`الأسبوع ${i + 1}`, `Week ${i + 1}`)}</span><b>${h}</b></div>`).join("")}
+      </div>
+      <div class="st-view" data-st-view="2">
+        <div class="st-grid"><span></span>${shifts(t).map((s) => `<span class="st-p">${s}</span>`).join("")}
+        ${d.map((day, i) => `<span class="st-day">${day}</span>${[0, 1, 2].map((p) => `<i${off.some(([a, b]) => a === i && b === p) ? ' class="x"' : ""}${i === 5 && p === 2 ? " data-st-new" : ""}></i>`).join("")}`).join("")}</div>
+        <div class="st-sent" data-st-sent>✓ ${t("أُرسل الطلب للشركة", "Request sent to the company")}</div>
+      </div>
+    </div>
+    <ul class="st-notes">
+      <li>🚫📷 ${t("لا صور للجدول", "No schedule photos")}</li>
+      <li>🚫💬 ${t("لا رسائل واتساب", "No WhatsApp messages")}</li>
+      <li>✅ ${t("كل موظف يرى جدوله", "Everyone sees their own shifts")}</li>
+    </ul>
+  </div>`;
+}

@@ -1,6 +1,6 @@
 import { tr, href } from "./layout.mjs";
 import { SIGNUP_URL, DEMO_URL } from "./config.mjs";
-import { boardDemo, hotelDemo, rulesDemo, hoursDemo, imageDemo, syncDemo } from "./demos.mjs";
+import { boardDemo, hotelDemo, rulesDemo, hoursDemo, staffDemo, syncDemo } from "./demos.mjs";
 import { pricingCards, money, PRICE, SMALL_PRICE, SMALL_MAX, SMALL_LOCATIONS } from "./plans.mjs";
 import { faq } from "./faq.mjs";
 import { SECTORS, sectorPath } from "./sectors.mjs";
@@ -33,10 +33,10 @@ export function home(lang) {
       points: [t("ملخص الشهر لكل موظف ولكل موقع", "Monthly summary per employee and per location"), t("نسبة تغطية كل موقع", "Coverage percentage per location"), t("تنزيل Excel للمحاسب في ثوانٍ", "Excel download for your accountant"), t("تغيير المواعيد لا يؤثر في الأشهر الماضية", "Changing times never rewrites the past")],
     },
     {
-      id: "image", tag: t("واتساب", "WhatsApp"), demo: imageDemo(lang),
-      title: t("الجدول صورة أنيقة… مباشرة إلى مجموعة واتساب.", "The schedule as a clean image. Straight to WhatsApp."),
-      text: t("بدلًا من تصوير الشاشة وقصّها، اضغط «صورة الجدول» وأرسلها إلى مجموعة الفرع أو العميل أو الموظفين من الهاتف مباشرة. واضحة، بالألوان، وبمواعيد كل شفت.", "Instead of screenshots and cropping, tap “Schedule image” and share it to the branch, client or staff group right from your phone. Clear, colour-coded, with every shift's times."),
-      points: [t("مشاركة مباشرة من الهاتف", "Share directly from your phone"), t("تنزيل أو نسخ الصورة", "Download or copy the image"), t("طباعة الأسبوع إن احتجت نسخة ورقية", "Print the week if you need paper")],
+      id: "staff", tag: t("حساب لكل موظف", "Employee accounts"), demo: staffDemo(lang),
+      title: t("كل موظف يرى جدوله على هاتفه. بلا صور ولا واتساب.", "Every employee sees their schedule on their phone. No photos, no WhatsApp."),
+      text: t("ادعُ موظفيك برابط واحد، ويحصل كل منهم على حساب خاص. يفتحه من هاتفه فيرى شفتاته القادمة وساعاته في الشهر، ويحدد الأوقات التي لا يستطيع العمل فيها، وأنت توافق. لم تعد تصوّر الجدول وترسله في مجموعة واتساب.", "Invite your staff with one link and each gets their own account. They open it on their phone to see their upcoming shifts and monthly hours, and set the times they can't work, for you to approve. No more photographing the schedule and posting it in a WhatsApp group."),
+      points: [t("يرى الموظف شفتاته فقط، ولا يرى أي زميل", "Employees see only their own shifts, never anyone else's"), t("ساعات الشهر جاهزة عنده أسبوعًا بأسبوع", "Their monthly hours, week by week"), t("يطلب تغيير أوقات توفره، وأنت توافق أو ترفض", "They request availability changes; you approve or reject"), t("دعوة كل الموظفين برابط واحد", "Invite everyone with one link")],
     },
     {
       id: "sync", tag: t("أينما كنت", "Everywhere"), demo: syncDemo(lang),
@@ -47,7 +47,7 @@ export function home(lang) {
   ];
 
   const more = [
-    ["📱", t("حساب لكل موظف: جدوله وساعاته وأوقات توفره", "Employee accounts: schedule, hours and availability")],
+    ["📷", t("صورة الجدول للطباعة أو المشاركة", "Schedule image to print or share")],
     ["📋", t("نسخ الأسبوع الماضي", "Copy last week")],
     ["🗓️", t("قالب ثابت لكل موقع", "Fixed weekly templates")],
     ["⏰", t("مواعيد شفتات لكل موقع", "Shift times per location")],
@@ -233,6 +233,7 @@ export function home(lang) {
         <tr><td>${t("الحجز المزدوج", "Double bookings")}</td><td>${t("يحدث دون أن ينتبه أحد", "Happen unnoticed")}</td><td class="us">${t("مستحيل", "Impossible")}</td></tr>
         <tr><td>${t("ساعات الشهر", "Monthly hours")}</td><td>${t("يوم كامل من الحسابات", "A full day of maths")}</td><td class="us">${t("جاهزة + Excel", "Ready + Excel")}</td></tr>
         <tr><td>${t("آخر نسخة", "Latest version")}</td><td>${t("مَن لديه الملف؟", "Who has the sheet?")}</td><td class="us">${t("متزامن لحظيًا", "Live on every screen")}</td></tr>
+        <tr><td>${t("وصول الجدول للموظفين", "Getting the schedule to staff")}</td><td>${t("صور ورسائل واتساب", "Photos and WhatsApp messages")}</td><td class="us">${t("حساب لكل موظف", "An account for every employee")}</td></tr>
         <tr><td>${t("من الهاتف", "From your phone")}</td><td>${t("صعب جدًا", "Painful")}</td><td class="us">${t("مصمَّم له", "Built for it")}</td></tr>
       </tbody>
     </table>
@@ -279,6 +280,7 @@ export function home(lang) {
   <div class="wrap">
     <h2 class="sec-title">${t("قريبًا", "Coming soon")}</h2>
     <div class="road-grid">
+      <div><span>💰</span>${t("قسيمة راتب لكل موظف من النظام", "A payslip for every employee, from the system")}</div>
       <div><span>💳</span>${t("الدفع الإلكتروني بالبطاقة", "Online card payment")}</div>
       <div><span>✉️</span>${t("بريد إلكتروني أسبوعي لكل موظف بجدوله", "A weekly email to every employee")}</div>
       <div><span>👥</span>${t("مشرفون بصلاحيات", "Supervisors with roles")}</div>
