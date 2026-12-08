@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { page, tr, logo, href, LANGS, missingNl } from "./src/layout.mjs";
 import { SITE_URL, APP_URL, DEMO_URL } from "./src/config.mjs";
 import { faqList } from "./src/faq.mjs";
-import { PRICE, SMALL_PRICE } from "./src/plans.mjs";
+import { PRICE, SMALL_PRICE, EXTRA_LOCATION } from "./src/plans.mjs";
 import { SECTORS, sectorPath, sectorPage, sectorFaqLd } from "./src/sectors.mjs";
 import { home } from "./src/home.mjs";
 import { pricing, contact, call, template, privacy, terms, notFound } from "./src/pages.mjs";
@@ -16,7 +16,7 @@ const write = (file, text) => { mkdirSync(dirname(join(out, file)), { recursive:
 
 const routes = [
   { path: "/", render: home, active: "", title: () => "", desc: (t) => t("جداول شفتات لكل عمل يعتمد على الشفتات — فنادق، مطاعم، مستشفيات، أمن، وشركات توظيف: طلبات كل موقع عبر رابط، توزيع بالسحب، منع الحجز المزدوج، وساعات الشهر جاهزة. جرّبه مجانًا 7 أيام.", "Shift scheduling for any business that runs on shifts — hotels, restaurants, healthcare, security and staffing agencies: requests by link, drag-and-drop scheduling, no double bookings, monthly hours ready. Free for 7 days.") },
-  { path: "/pricing/", render: pricing, active: "pricing", title: (t) => t("الأسعار", "Pricing"), desc: (t) => t("Rosterzo بسعر 49.99€ لكل موقع شهريًا حتى 10 موظفين، و4€ لكل موظف شهريًا من 11 موظفًا، بجميع المميزات. خصم 30% على السنة الأولى في الاشتراك السنوي. تجربة مجانية 7 أيام.", "Rosterzo costs €49.99 per location per month for up to 10 employees, and €4 per employee per month from 11, with every feature included. 30% off the first year on yearly billing. 7-day free trial.") },
+  { path: "/pricing/", render: pricing, active: "pricing", title: (t) => t("الأسعار", "Pricing"), desc: (t) => t("Rosterzo بسعر 49.99€ شهريًا حتى 10 موظفين وموقعين (و39.99€ لكل موقع إضافي)، و4€ لكل موظف شهريًا من 11 موظفًا، بجميع المميزات. خصم 30% على السنة الأولى في الاشتراك السنوي. تجربة مجانية 7 أيام.", "Rosterzo costs €49.99 a month for up to 10 employees and 2 locations (€39.99 per extra location), and €4 per employee per month from 11, with every feature included. 30% off the first year on yearly billing. 7-day free trial.") },
   { path: "/contact/", render: contact, active: "contact", title: (t) => t("تواصل معنا", "Contact"), desc: (t) => t("تواصل معنا للاشتراك، أو لحجز عرض، أو لطرح أي سؤال عن Rosterzo.", "Contact us to subscribe, book a demo or ask anything about Rosterzo.") },
   { path: "/call/", render: call, active: "", title: (t) => t("احجز مكالمة مجانية", "Book a free call"), desc: (t) => t("احجز مكالمة مجانية مدتها 15 دقيقة مع فريق Rosterzo: نعرض لك البرنامج على حالتك ونجيب عن أسئلتك.", "Book a free 15-minute call with the Rosterzo team: we show you the app on your own case and answer your questions.") },
   { path: "/template/", render: template, active: "", title: (t) => t("قالب جدول شفتات Excel مجاني", "Free Excel shift schedule template"), desc: (t) => t("نزّل قالب Excel مجانيًا لجدول الشفتات الأسبوعي: موظفون، أيام، شفتات، ومجموع الساعات لكل موظف.", "Download a free Excel template for a weekly shift schedule: employees, days, shifts and total hours per employee.") },
@@ -36,7 +36,8 @@ const appLd = (lang, description) => ({
   applicationCategory: "BusinessApplication", applicationSubCategory: "Employee scheduling software",
   operatingSystem: "Web, iOS, Android (browser)", availableLanguage: ["nl", "en", "ar"],
   offers: [
-    { "@type": "Offer", name: "Up to 10 employees, per location per month", price: String(SMALL_PRICE), priceCurrency: "EUR" },
+    { "@type": "Offer", name: "Up to 10 employees and 2 locations, per month", price: String(SMALL_PRICE), priceCurrency: "EUR" },
+    { "@type": "Offer", name: "Each extra location (up to 10 employees), per month", price: String(EXTRA_LOCATION), priceCurrency: "EUR" },
     { "@type": "Offer", name: "From 11 employees, per employee per month", price: String(PRICE), priceCurrency: "EUR" },
     { "@type": "Offer", name: "7-day free trial", price: "0", priceCurrency: "EUR" },
   ],
@@ -83,8 +84,8 @@ write("llms.txt", `# Rosterzo
 - Schedule as an image to share on WhatsApp.
 
 ## Pricing (EUR, excl. VAT)
-- Up to 10 employees: ${SMALL_PRICE} per location per month.
-- From 11 employees: ${PRICE} per employee per month.
+- Up to 10 employees: ${SMALL_PRICE} per month for 1 or 2 locations, plus ${EXTRA_LOCATION} per month for each extra location.
+- From 11 employees: ${PRICE} per employee per month, however many locations.
 - 30% off the first year when paying yearly. 7-day free trial, no credit card. No long contract; monthly billing can be cancelled anytime.
 - 30-day money-back guarantee: cancel within 30 days of the start of the first paid subscription and get a full refund.
 

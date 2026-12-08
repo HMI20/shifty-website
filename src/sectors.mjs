@@ -2,7 +2,7 @@
 // software for their own kind of business. Dutch only, written here directly (formal "u").
 // Only features the app really has; nothing about clocking in, payroll links or leave.
 import { SIGNUP_URL, DEMO_URL } from "./config.mjs";
-import { money, PRICE, SMALL_PRICE, SMALL_MAX } from "./plans.mjs";
+import { money, PRICE, SMALL_PRICE, SMALL_MAX, EXTRA_LOCATION } from "./plans.mjs";
 
 const m = (n) => money("nl", n);
 
@@ -100,7 +100,7 @@ export const SECTORS = [
     faq: [
       ["Kan een medewerker in meerdere vestigingen werken?", "Ja, en Rosterzo voorkomt dat iemand op hetzelfde moment in twee vestigingen wordt ingepland."],
       ["Kunnen medewerkers hun beschikbaarheid doorgeven?", "Ja. Medewerkers met een account geven op hun telefoon door wanneer zij niet kunnen werken."],
-      ["Wat kost het voor een klein team?", `Tot ${SMALL_MAX} medewerkers betaalt u ${m(SMALL_PRICE)} per locatie per maand, met alle functies. De eerste 7 dagen zijn gratis.`],
+      ["Wat kost het voor een klein team?", `Tot ${SMALL_MAX} medewerkers betaalt u ${m(SMALL_PRICE)} per maand voor 1 of 2 locaties, plus ${m(EXTRA_LOCATION)} per extra locatie, met alle functies. De eerste 7 dagen zijn gratis.`],
     ],
   },
 ];
@@ -151,7 +151,7 @@ export function sectorPage(s) {
     <div class="pay-box">
       <div>
         <h3>💶 Wat kost het?</h3>
-        <p>Tot ${SMALL_MAX} medewerkers: ${m(SMALL_PRICE)} per locatie per maand. Vanaf ${SMALL_MAX + 1} medewerkers: ${m(PRICE)} per medewerker per maand. Alle functies inbegrepen, maandelijks opzegbaar, exclusief btw. 30% korting op het eerste jaar bij jaarlijkse betaling, en niet tevreden? Binnen 30 dagen krijgt u uw geld volledig terug.</p>
+        <p>Tot ${SMALL_MAX} medewerkers: ${m(SMALL_PRICE)} per maand voor 1 of 2 locaties, plus ${m(EXTRA_LOCATION)} per extra locatie. Vanaf ${SMALL_MAX + 1} medewerkers: ${m(PRICE)} per medewerker per maand, ongeacht het aantal locaties. Alle functies inbegrepen, maandelijks opzegbaar, exclusief btw. 30% korting op het eerste jaar bij jaarlijkse betaling, en niet tevreden? Binnen 30 dagen krijgt u uw geld volledig terug.</p>
       </div>
       <a class="btn btn-ghost" href="/nl/pricing/">Bekijk de prijzen</a>
     </div>

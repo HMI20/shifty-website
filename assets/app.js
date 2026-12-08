@@ -38,22 +38,23 @@
     const update = () => {
       const n = Number(range.value);
       $("[data-emp]", box).textContent = n;
-      // Up to data-small-max employees the price is per location, above it per employee.
+      // Up to data-small-max employees: a base price for up to data-small-locs locations plus
+      // a price per extra location; above it, a price per employee.
       const small = n <= Number(box.dataset.smallMax);
       const locs = Number(locRange.value);
       $("[data-loc]", box).textContent = locs;
       $("[data-loc-wrap]", box).hidden = !small;
       $$("[data-tier]", box).forEach((el) => el.classList.toggle("on", (el.dataset.tier === "small") === small));
       const d = box.dataset;
-      const units = small ? locs : n;
-      const full = Number(small ? d.smallMonthly : d.priceMonthly);
-      const per = mode === "monthly" ? full : Number(small ? d.smallYearly : d.priceYearly);
+      const extra = Math.max(0, locs - Number(d.smallLocs));
+      const monthly = (m) => (small ? Number(d["small" + m]) + extra * Number(d["extra" + m]) : n * Number(d["price" + m]));
+      const full = +monthly("Monthly").toFixed(2);
       // A yearly total is rounded down to end in 9 (1008 → 999), as in src/plans.mjs.
-      const total = mode === "monthly" ? units * per : Math.floor((units * per * 12 - 9 + 1e-6) / 10) * 10 + 9;
+      const total = mode === "monthly" ? full : Math.floor((monthly("Yearly") * 12 - 9 + 1e-6) / 10) * 10 + 9;
       $("[data-total]", box).textContent = money(total);
       const was = $("[data-was]", box);
       was.hidden = mode === "monthly";
-      was.textContent = money(units * full * 12);
+      was.textContent = money(+(full * 12).toFixed(2));
     };
     group?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-billing]");
@@ -76,7 +77,7 @@
       $$("[data-out]", roi).forEach((o) => (o.textContent = v[o.dataset.out]));
       const hours = Math.round(v.hours * 0.7 * 4.33);
       const saved = Math.round(hours * v.rate);
-      // Same prices as src/plans.mjs: up to 10 employees is 49.99 per location (one location assumed here).
+      // Same prices as src/plans.mjs: up to 10 employees is 49.99 a month for 1 or 2 locations (one location assumed here).
       const small = v.employees <= 10;
       const cost = small ? 49.99 : v.employees * 4;
       const x = Math.round((saved / cost) * 10) / 10;

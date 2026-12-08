@@ -1,6 +1,6 @@
 import { tr, href } from "./layout.mjs";
 import { SIGNUP_URL, DEMO_URL, SUPABASE_URL, SUPABASE_KEY } from "./config.mjs";
-import { pricingCards, money, charm, PRICE, SMALL_PRICE, SMALL_MAX, YEARLY_FIRST_YEAR_DISCOUNT } from "./plans.mjs";
+import { pricingCards, money, charm, PRICE, SMALL_PRICE, SMALL_MAX, EXTRA_LOCATION, smallMonthly, YEARLY_FIRST_YEAR_DISCOUNT } from "./plans.mjs";
 import { faq } from "./faq.mjs";
 
 export function pricing(lang) {
@@ -8,8 +8,8 @@ export function pricing(lang) {
   const m = (n) => money(lang, n);
   // [label, monthly price]
   const examples = [
-    [t(`حتى ${SMALL_MAX} موظفين، موقع واحد`, `Up to ${SMALL_MAX} employees, 1 location`), SMALL_PRICE],
-    [t(`حتى ${SMALL_MAX} موظفين، 3 مواقع`, `Up to ${SMALL_MAX} employees, 3 locations`), SMALL_PRICE * 3],
+    [t(`حتى ${SMALL_MAX} موظفين، موقع أو موقعان`, `Up to ${SMALL_MAX} employees, 1 or 2 locations`), smallMonthly(2)],
+    [t(`حتى ${SMALL_MAX} موظفين، 3 مواقع`, `Up to ${SMALL_MAX} employees, 3 locations`), smallMonthly(3)],
     ...[30, 75, 150].map((n) => [t(`${n} موظفًا`, `${n} employees`), n * PRICE]),
   ];
   return `
@@ -17,7 +17,7 @@ export function pricing(lang) {
   <div class="wrap">
     <span class="pill">🎁 ${t("الأسبوع الأول مجانًا — دون بطاقة ائتمان", "Your first week is free — no credit card")}</span>
     <h1>${t("أسعار تناسب حجم شركتك", "Pricing that fits your agency")}</h1>
-    <p class="lead">${t(`${m(SMALL_PRICE)} لكل موقع شهريًا للشركات حتى ${SMALL_MAX} موظفين، أو ${m(PRICE)} لكل موظف شهريًا من ${SMALL_MAX + 1} موظفًا. جميع المميزات مشمولة في الحالتين.`, `${m(SMALL_PRICE)} per location per month for companies with up to ${SMALL_MAX} employees, and ${m(PRICE)} per employee per month from ${SMALL_MAX + 1} employees. Every feature included either way.`)}</p>
+    <p class="lead">${t(`${m(SMALL_PRICE)} شهريًا للشركات حتى ${SMALL_MAX} موظفين بموقع أو موقعين، و${m(EXTRA_LOCATION)} لكل موقع إضافي. من ${SMALL_MAX + 1} موظفًا: ${m(PRICE)} لكل موظف شهريًا مهما كان عدد المواقع. جميع المميزات مشمولة في الحالتين.`, `${m(SMALL_PRICE)} a month for companies with up to ${SMALL_MAX} employees and 1 or 2 locations, plus ${m(EXTRA_LOCATION)} for each extra location. From ${SMALL_MAX + 1} employees: ${m(PRICE)} per employee per month, however many locations. Every feature included either way.`)}</p>
   </div>
 </section>
 <section class="pricing-page">
@@ -253,7 +253,7 @@ export function terms(lang) {
   const t = tr(lang);
   return legal(lang, t("شروط الاستخدام", "Terms of use"), t("20 أكتوبر 2026", "20 October 2026"), [
     [t("التجربة المجانية", "Free trial"), t("تحصل كل شركة جديدة على تجربة مجانية لمدة 7 أيام بجميع المميزات، دون بطاقة ائتمان. بعد التجربة يُغلق الحساب أمام التعديل إلى حين الاشتراك، ولا تُحذف بياناتك.", "Every new company gets a 7-day free trial with all features and no card. Afterwards the account is paused for editing until you subscribe; your data is not deleted.")],
-    [t("الاشتراك والدفع", "Subscription and payment"), t(`للشركات حتى ${SMALL_MAX} موظفين يُحتسب السعر عن كل موقع عمل، وللشركات من ${SMALL_MAX + 1} موظفًا يُحتسب عن كل موظف يُسجَّل في الشفتات، شهريًا أو سنويًا. للاشتراك السنوي خصم 30% على السنة الأولى فقط، ثم يتجدد بالسعر العادي ما لم نتفق على غير ذلك. الأسعار باليورو ولا تشمل الضريبة، والدفع حاليًا بالتحويل البنكي بفاتورة.`, `Companies with up to ${SMALL_MAX} employees are priced per location; companies with ${SMALL_MAX + 1} or more are priced per scheduled employee, billed monthly or yearly. Yearly billing gets 30% off the first year only, then renews at the regular price unless agreed otherwise. Prices are in EUR excluding VAT; payment is currently by bank transfer against an invoice.`)],
+    [t("الاشتراك والدفع", "Subscription and payment"), t(`للشركات حتى ${SMALL_MAX} موظفين ${money(lang, SMALL_PRICE)} شهريًا لموقع أو موقعين و${money(lang, EXTRA_LOCATION)} لكل موقع إضافي، وللشركات من ${SMALL_MAX + 1} موظفًا يُحتسب عن كل موظف يُسجَّل في الشفتات، شهريًا أو سنويًا. للاشتراك السنوي خصم 30% على السنة الأولى فقط، ثم يتجدد بالسعر العادي ما لم نتفق على غير ذلك. الأسعار باليورو ولا تشمل الضريبة، والدفع حاليًا بالتحويل البنكي بفاتورة.`, `Companies with up to ${SMALL_MAX} employees pay ${money(lang, SMALL_PRICE)} a month for 1 or 2 locations plus ${money(lang, EXTRA_LOCATION)} per extra location; companies with ${SMALL_MAX + 1} or more are priced per scheduled employee, billed monthly or yearly. Yearly billing gets 30% off the first year only, then renews at the regular price unless agreed otherwise. Prices are in EUR excluding VAT; payment is currently by bank transfer against an invoice.`)],
     [t("الإلغاء", "Cancellation"), t("يمكنك إلغاء الاشتراك الشهري في أي وقت، ويسري الإلغاء من الشهر التالي.", "Monthly billing can be cancelled anytime, effective from the next billing month.")],
     [t("ضمان استرداد المبلغ خلال 30 يومًا", "30-day money-back guarantee"), t("إن لم تكن راضيًا عن الخدمة، يمكنك إلغاء اشتراكك خلال 30 يومًا من بداية أول اشتراك مدفوع لك، وطلب الاسترداد من صفحة التواصل. نعيد إليك كامل المبلغ الذي دفعته عن هذا الاشتراك، سواء كان شهريًا أو سنويًا.", "If you're not satisfied with the service, you can cancel within 30 days of the start of your first paid subscription and ask for a refund through the contact page. We refund the full amount you paid for that subscription, whether monthly or yearly.")],
     [t("بياناتك", "Your data"), t("بياناتك ملك لك. يمكنك طلب نسخة منها أو حذفها في أي وقت.", "Your data belongs to you. You can request an export or deletion at any time.")],

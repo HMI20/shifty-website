@@ -492,6 +492,7 @@ th.us { background: var(--blue-d); color: #fff; }
 .tier small { font-weight: 700; color: var(--text); }
 .tier b { font-size: clamp(26px, 8vw, 38px); line-height: 1.1; unicode-bidi: isolate; white-space: nowrap; }
 .tier span { color: var(--muted); font-size: 13px; }
+.tier-extra { font-style: normal; font-size: 13px; font-weight: 700; color: var(--blue-d); unicode-bidi: isolate; }
 .calc[hidden] { display: none; }
 
 /* ---------- sectors, regions, call + template cards ---------- */
