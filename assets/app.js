@@ -33,21 +33,15 @@
     const scope = box.parentElement;
     const group = $(".billing-toggle", scope);
     const range = $("[data-emp-range]", box);
-    const locRange = $("[data-loc-range]", box);
     let mode = "monthly";
     const update = () => {
       const n = Number(range.value);
       $("[data-emp]", box).textContent = n;
-      // Up to data-small-max employees: a base price for up to data-small-locs locations plus
-      // a price per extra location; above it, a price per employee.
+      // Up to data-small-max employees: one flat price; above it, a price per employee.
       const small = n <= Number(box.dataset.smallMax);
-      const locs = Number(locRange.value);
-      $("[data-loc]", box).textContent = locs;
-      $("[data-loc-wrap]", box).hidden = !small;
       $$("[data-tier]", box).forEach((el) => el.classList.toggle("on", (el.dataset.tier === "small") === small));
       const d = box.dataset;
-      const extra = Math.max(0, locs - Number(d.smallLocs));
-      const monthly = (m) => (small ? Number(d["small" + m]) + extra * Number(d["extra" + m]) : n * Number(d["price" + m]));
+      const monthly = (m) => (small ? Number(d["small" + m]) : n * Number(d["price" + m]));
       const full = +monthly("Monthly").toFixed(2);
       // A yearly total is rounded down to end in 9 (1008 → 999), as in src/plans.mjs.
       const total = mode === "monthly" ? full : Math.floor((monthly("Yearly") * 12 - 9 + 1e-6) / 10) * 10 + 9;
@@ -65,7 +59,6 @@
       update();
     });
     range.addEventListener("input", update);
-    locRange.addEventListener("input", update);
     update();
   });
 
@@ -77,7 +70,7 @@
       $$("[data-out]", roi).forEach((o) => (o.textContent = v[o.dataset.out]));
       const hours = Math.round(v.hours * 0.7 * 4.33);
       const saved = Math.round(hours * v.rate);
-      // Same prices as src/plans.mjs: up to 10 employees is 49.99 a month for 1 or 2 locations (one location assumed here).
+      // Same prices as src/plans.mjs: up to 10 employees is a flat 49.99 a month.
       const small = v.employees <= 10;
       const cost = small ? 49.99 : v.employees * 4;
       const x = Math.round((saved / cost) * 10) / 10;
