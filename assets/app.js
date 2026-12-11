@@ -37,18 +37,17 @@
     const update = () => {
       const n = Number(range.value);
       $("[data-emp]", box).textContent = n;
-      // Up to data-small-max employees: one flat price; above it, a price per employee.
-      const small = n <= Number(box.dataset.smallMax);
-      $$("[data-tier]", box).forEach((el) => el.classList.toggle("on", (el.dataset.tier === "small") === small));
-      const d = box.dataset;
-      const monthly = (m) => (small ? Number(d["small" + m]) : n * Number(d["price" + m]));
-      const full = +monthly("Monthly").toFixed(2);
-      // A yearly total is rounded down to end in 9 (1008 → 999), as in src/plans.mjs.
-      const total = mode === "monthly" ? full : Math.floor((monthly("Yearly") * 12 - 9 + 1e-6) / 10) * 10 + 9;
-      $("[data-total]", box).textContent = money(total);
+      // The maths is in assets/pricing.js (shared with the build and its test).
+      const p = window.rosterzoPrice(n, mode === "yearly");
+      $$("[data-tier]", box).forEach((el) => el.classList.toggle("on", (el.dataset.tier === "small") === p.small));
+      $("[data-total]", box).textContent = money(p.total);
       const was = $("[data-was]", box);
       was.hidden = mode === "monthly";
-      was.textContent = money(+(full * 12).toFixed(2));
+      was.textContent = money(p.full);
+      // Show the sum: unit [× employees] [× 12] = total
+      const parts = [money(p.unit), ...(p.small ? [] : [String(p.units)]), ...(p.months > 1 ? ["12"] : [])];
+      $("[data-calc-label]", box).textContent = box.dataset["calc" + (p.small ? "Small" : "Team") + (mode === "yearly" ? "Yearly" : "Monthly")] + ":";
+      $("[data-calc-sum]", box).textContent = parts.length > 1 ? `${parts.join(" × ")} = ${money(p.total)}` : money(p.total);
     };
     group?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-billing]");

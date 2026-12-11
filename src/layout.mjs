@@ -35,8 +35,18 @@ export const logo = (size = 34) => `
 
 const OG_LOCALE = { ar: "ar_AR", en: "en_GB", nl: "nl_NL" };
 
+// Links into the app and the live demo carry the page's language, so a visitor on /en/
+// or /nl/ lands on signup, login or the demo in that language (the app reads ?lang=).
+const withAppLang = (html, lang) =>
+  html
+    .replaceAll(`href="${SIGNUP_URL}"`, `href="${SIGNUP_URL}&lang=${lang}"`)
+    .replaceAll(`href="${APP_URL}"`, `href="${APP_URL}/?lang=${lang}"`)
+    .replaceAll(`href="${DEMO_URL}"`, `href="${DEMO_URL}/?lang=${lang}"`);
+
+export const page = (opts) => withAppLang(pageHtml(opts), opts.lang);
+
 // langs: the languages this page exists in (the Dutch sector pages are Dutch only).
-export function page({ lang, path, title, description, body, active = "", jsonLd = [], langs = LANGS }) {
+function pageHtml({ lang, path, title, description, body, active = "", jsonLd = [], langs = LANGS }) {
   const t = tr(lang);
   const others = LANGS.filter((l) => l !== lang);
   // A page that doesn't exist in the other language links to that language's home page.
@@ -73,6 +83,7 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o).repl
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css?v=${V}">
+<script defer src="/assets/pricing.js?v=${V}"></script>
 <script defer src="/assets/app.js?v=${V}"></script>
 </head>
 <body class="${active ? "page-" + active : ""}">

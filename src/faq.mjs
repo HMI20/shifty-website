@@ -7,7 +7,7 @@ export function faqList(lang, which = "general") {
     [t("كيف تعمل التجربة المجانية؟", "How does the free trial work?"),
       t("تنشئ حسابًا ببريدك الإلكتروني، وتستخدم Rosterzo بجميع مميزاته لمدة 7 أيام دون بطاقة ائتمان. إذا أعجبك، تواصل معنا لتفعيل الاشتراك، وتبقى جميع بياناتك كما هي.", "Sign up with your email and use every feature for 7 days, no credit card. If you like it, contact us and we'll activate your subscription — all your data stays exactly as it is.")],
     [t("ماذا يحدث بعد انتهاء الأسبوع؟", "What happens after the week?"),
-      t("يُغلق الحساب أمام التعديل إلى أن تشترك، لكن بياناتك لا تُحذف. راسلنا من صفحة التواصل وسنعيد تفعيل حسابك في اليوم نفسه.", "Your account is paused for editing until you subscribe, but nothing is deleted. Message us from the contact page and we'll get you back the same day.")],
+      t("يُغلق الحساب أمام التعديل إلى أن تشترك، لكن بياناتك لا تُحذف. للاشتراك راسلنا من صفحة التواصل، فنرسل إليك فاتورة تدفعها بالتحويل البنكي ونعيد تفعيل حسابك في اليوم نفسه.", "Your account is paused for editing until you subscribe, but nothing is deleted. To subscribe, message us from the contact page: we'll send an invoice to pay by bank transfer and get you back the same day.")],
     [t("هل تحتاج الفروع أو العملاء إلى إنشاء حساب؟", "Do my branches or clients need an account?"),
       t("لا. يحصل كل فرع أو عميل على رابط خاص به يفتحه من أي هاتف، ويحدد عدد الأشخاص الذين يحتاجهم في كل شفت. ولا يرى أسماء موظفيك.", "No. Each branch or client gets a private link that opens on any phone to set headcounts per shift. They never see your employees' names.")],
     [t("هل يعمل على الهاتف؟", "Does it work on mobile?"),
@@ -21,7 +21,7 @@ export function faqList(lang, which = "general") {
   ];
   const billing = [
     [t("كيف أدفع؟", "How do I pay?"),
-      t("حاليًا بالتحويل البنكي بفاتورة شهرية أو سنوية. الدفع الإلكتروني بالبطاقة سيتوفر قريبًا.", "For now by bank transfer against a monthly or yearly invoice. Online card payment is coming soon.")],
+      t("بالتحويل البنكي بفاتورة شهرية أو سنوية. لا يوجد دفع إلكتروني بالبطاقة: تواصل معنا للاشتراك وسنرسل إليك الفاتورة.", "By bank transfer against a monthly or yearly invoice. There's no online card checkout: contact us to subscribe and we'll send the invoice.")],
     [t("ماذا لو تغيّر عدد موظفيّ؟", "What if my headcount changes?"),
       t("تُحسب الفاتورة على العدد الفعلي. زِد أو قلِّل في أي وقت، ويظهر الفرق في الفاتورة التالية. وإذا تجاوز عدد موظفيك 10 تنتقل من السعر لكل موقع إلى السعر لكل موظف.", "You're billed for your actual numbers. Add or remove people anytime; the difference shows on your next invoice. Once you pass 10 employees you move from per-location to per-employee pricing.")],
     [t("هل يوجد عقد أو التزام؟", "Is there a contract?"),

@@ -1,6 +1,6 @@
 import { tr, href } from "./layout.mjs";
 import { SIGNUP_URL, DEMO_URL, SUPABASE_URL, SUPABASE_KEY } from "./config.mjs";
-import { pricingCards, money, charm, PRICE, SMALL_PRICE, SMALL_MAX, SMALL_LOCATIONS, YEARLY_FIRST_YEAR_DISCOUNT } from "./plans.mjs";
+import { pricingCards, money, priceFor, PRICE, SMALL_PRICE, SMALL_MAX, SMALL_LOCATIONS } from "./plans.mjs";
 import { faq } from "./faq.mjs";
 
 export function pricing(lang) {
@@ -11,6 +11,8 @@ export function pricing(lang) {
     [t(`حتى ${SMALL_MAX} موظفين وحتى موقعين`, `Up to ${SMALL_MAX} employees and ${SMALL_LOCATIONS} locations`), SMALL_PRICE],
     ...[30, 75, 150].map((n) => [t(`${n} موظفًا`, `${n} employees`), n * PRICE]),
   ];
+  // First-year total for a monthly example price: the flat price, or PRICE × employees.
+  const yearOf = (p) => priceFor(p === SMALL_PRICE ? 1 : Math.round(p / PRICE), true).total;
   return `
 <section class="page-head">
   <div class="wrap">
@@ -26,13 +28,13 @@ export function pricing(lang) {
     <div class="table-wrap">
       <table class="cmp">
         <thead><tr><th>${t("حجم الشركة", "Company size")}</th><th>${t("شهري", "Monthly")}</th><th class="us">${t("سنوي — السنة الأولى", "Yearly — year one")}</th></tr></thead>
-        <tbody>${examples.map(([label, p]) => `<tr><td>${label}</td><td>${t(`${m(p)} شهريًا`, `${m(p)} / month`)}</td><td class="us">${t(`${m(charm(p * 12 * (1 - YEARLY_FIRST_YEAR_DISCOUNT)))} سنويًا`, `${m(charm(p * 12 * (1 - YEARLY_FIRST_YEAR_DISCOUNT)))} / year`)} <s>${m(p * 12)}</s></td></tr>`).join("")}</tbody>
+        <tbody>${examples.map(([label, p]) => `<tr><td>${label}</td><td>${t(`${m(p)} شهريًا`, `${m(p)} / month`)}</td><td class="us">${t(`${m(yearOf(p))} سنويًا`, `${m(yearOf(p))} / year`)} <s>${m(p * 12)}</s></td></tr>`).join("")}</tbody>
       </table>
     </div>
     <div class="pay-box">
       <div>
         <h3>💳 ${t("الدفع", "Payment")}</h3>
-        <p>${t("بعد التجربة المجانية، راسلنا وسنرسل إليك فاتورة تدفعها بالتحويل البنكي. الدفع الإلكتروني بالبطاقة سيتوفر قريبًا.", "After your free trial, message us and we'll send an invoice payable by bank transfer. Online card payment is coming soon.")}</p>
+        <p>${t("بعد التجربة المجانية لمدة 7 أيام يُغلق الحساب أمام التعديل إلى أن تشترك، وتبقى بياناتك محفوظة. للاشتراك تواصل معنا وسنرسل إليك فاتورة تدفعها بالتحويل البنكي. لا يوجد دفع إلكتروني بالبطاقة.", "After the 7-day free trial your account is paused for editing until you subscribe; your data is kept. To subscribe, contact us and we'll send an invoice to pay by bank transfer. There's no online card checkout.")}</p>
       </div>
       <a class="btn btn-primary" href="${href(lang, "/contact/")}?topic=subscribe">${t("أريد الاشتراك", "I want to subscribe")}</a>
     </div>

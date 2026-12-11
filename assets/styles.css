@@ -584,3 +584,7 @@ th.us { background: var(--blue-d); color: #fff; }
 .st-notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-weight: 600; font-size: 14px; }
 .st-notes li { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); color: var(--text); }
 @media (max-width: 520px) { .demo-staff { flex-direction: column; } .st-notes { width: 100%; max-width: 260px; } }
+
+/* the calculator shows its sum */
+.calc-line { width: 100%; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.calc-line [data-calc-sum] { font-weight: 700; color: var(--text); unicode-bidi: isolate; white-space: nowrap; }

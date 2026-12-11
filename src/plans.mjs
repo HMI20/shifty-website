@@ -1,22 +1,22 @@
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
 import { tr, href } from "./layout.mjs";
 import { SIGNUP_URL } from "./config.mjs";
 
-// Two prices, both EUR per month excluding VAT and with every feature:
-// companies with up to SMALL_MAX employees pay SMALL_PRICE (up to SMALL_LOCATIONS
-// locations); larger ones pay PRICE per scheduled employee, however many locations.
-// Paying yearly takes 30% off the first year of either, and the yearly total is then
-// rounded down to end in 9 (see charm).
-// app.js (savings calculator) repeats these numbers.
-export const PRICE = 4;
-export const SMALL_PRICE = 49.99;
-export const SMALL_MAX = 10;
-export const SMALL_LOCATIONS = 2;
-export const YEARLY_FIRST_YEAR_DISCOUNT = 0.3;
-/** A yearly total as advertised: rounded down to the nearest amount ending in 9 (1008 → 999, 1260 → 1259). app.js has the same rule. */
-export const charm = (n) => Math.floor((n - 9 + 1e-6) / 10) * 10 + 9;
-const yearly = (n) => +(n * (1 - YEARLY_FIRST_YEAR_DISCOUNT)).toFixed(2);
-const YEARLY = yearly(PRICE);
-const SMALL_YEARLY = yearly(SMALL_PRICE);
+// The prices and the maths live in assets/pricing.js, which the page also loads for the
+// calculator; the build runs the same file here (and tools/test-pricing.mjs checks it).
+const ctx = {};
+vm.runInNewContext(readFileSync(new URL("../assets/pricing.js", import.meta.url), "utf8"), ctx);
+/** (employees, yearly) -> { small, unit, units, months, total, full }, see assets/pricing.js */
+export const priceFor = ctx.rosterzoPrice;
+const P = ctx.rosterzoPrices;
+export const PRICE = P.price;
+export const SMALL_PRICE = P.small;
+export const SMALL_MAX = P.smallMax;
+export const SMALL_LOCATIONS = P.smallLocations;
+export const YEARLY_FIRST_YEAR_DISCOUNT = P.discount;
+const YEARLY = priceFor(SMALL_MAX + 1, true).unit;
+const SMALL_YEARLY = priceFor(1, true).unit;
 
 export const money = (lang, n) => {
   const s = Number.isInteger(n) ? String(n) : n.toFixed(2);
@@ -51,7 +51,11 @@ export function pricingCards(lang) {
     <button type="button" data-billing="monthly" aria-pressed="true">${t("شهري", "Monthly")}</button>
     <button type="button" data-billing="yearly" aria-pressed="false">${t("سنوي", "Yearly")} <span class="save">${t("خصم 30% في السنة الأولى", "30% off year one")}</span></button>
   </div>
-  <div class="plans one" data-price data-price-monthly="${PRICE}" data-price-yearly="${YEARLY}" data-small-monthly="${SMALL_PRICE}" data-small-yearly="${SMALL_YEARLY}" data-small-max="${SMALL_MAX}">
+  <div class="plans one" data-price
+    data-calc-small-monthly="${t(`سعر ثابت حتى ${SMALL_MAX} موظفين`, `Flat price for up to ${SMALL_MAX} employees`)}"
+    data-calc-small-yearly="${t("السعر الشهري بعد الخصم × 12 شهرًا", "Monthly price after the discount × 12 months")}"
+    data-calc-team-monthly="${t("سعر الموظف × عدد الموظفين", "Price per employee × employees")}"
+    data-calc-team-yearly="${t("سعر الموظف بعد الخصم × عدد الموظفين × 12 شهرًا", "Price per employee after the discount × employees × 12 months")}">
     <article class="plan popular">
       <span class="plan-badge">${t("باقتان. جميع المميزات.", "Two plans. Every feature.")}</span>
       <div class="plan-main">
@@ -76,6 +80,7 @@ export function pricingCards(lang) {
           <small data-monthly="${t("ما ستدفعه شهريًا", "You pay per month")}" data-yearly="${t("ما ستدفعه في السنة الأولى", "You pay for year one")}">${t("ما ستدفعه شهريًا", "You pay per month")}</small>
           <b data-total>${m(PRICE * 20)}</b>
           <s data-was hidden></s>
+          <p class="calc-line"><span data-calc-label></span> <span dir="ltr" data-calc-sum></span></p>
         </div>
         <a class="btn btn-primary btn-block btn-lg" href="${SIGNUP_URL}">${t("ابدأ تجربتك المجانية — 7 أيام", "Start your 7-day free trial")}</a>
       </div>

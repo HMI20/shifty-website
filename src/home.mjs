@@ -47,6 +47,8 @@ export function home(lang) {
   ];
 
   const more = [
+    ["💶", t("قسيمة راتب لكل موظف (PDF)", "A payslip for every employee (PDF)")],
+    ["🌴", t("رصيد الإجازات بالساعات حسب القانون الهولندي", "Leave balances in hours, Dutch rules")],
     ["📷", t("صورة الجدول للطباعة أو المشاركة", "Schedule image to print or share")],
     ["📋", t("نسخ الأسبوع الماضي", "Copy last week")],
     ["🗓️", t("قالب ثابت لكل موقع", "Fixed weekly templates")],
@@ -186,7 +188,7 @@ export function home(lang) {
   <div class="wrap">
     <h2 class="sec-title">${t("ابدأ في 3 خطوات", "Up and running in 3 steps")}</h2>
     <ol class="steps-grid">
-      <li><b>1</b><h3>${t("أنشئ حسابًا", "Create your account")}</h3><p>${t("بريد إلكتروني وكلمة مرور واسم شركتك. دقيقة واحدة.", "Email, password and your company name. One minute.")}</p></li>
+      <li><b>1</b><h3>${t("أنشئ حسابًا", "Create your account")}</h3><p>${t("بريد إلكتروني وكلمة مرور، ثم بعض الأسئلة عن شركتك. دقيقة واحدة.", "Email and password, then a few questions about your company. One minute.")}</p></li>
       <li><b>2</b><h3>${t("أضف مواقع عملك وموظفيك", "Add locations and staff")}</h3><p>${t("فروعك أو عملاؤك، ثم أرسل إلى كل موقع رابطه عبر واتساب.", "Your branches or clients — then send each one its link on WhatsApp.")}</p></li>
       <li><b>3</b><h3>${t("وزّع الأسبوع", "Fill the week")}</h3><p>${t("اسحب الأسماء إلى الشفتات وأرسل صورة الجدول.", "Drag names into shifts and share the schedule image.")}</p></li>
     </ol>
@@ -280,8 +282,6 @@ export function home(lang) {
   <div class="wrap">
     <h2 class="sec-title">${t("قريبًا", "Coming soon")}</h2>
     <div class="road-grid">
-      <div><span>💰</span>${t("قسيمة راتب لكل موظف من النظام", "A payslip for every employee, from the system")}</div>
-      <div><span>💳</span>${t("الدفع الإلكتروني بالبطاقة", "Online card payment")}</div>
       <div><span>✉️</span>${t("بريد إلكتروني أسبوعي لكل موظف بجدوله", "A weekly email to every employee")}</div>
       <div><span>👥</span>${t("مشرفون بصلاحيات", "Supervisors with roles")}</div>
     </div>
