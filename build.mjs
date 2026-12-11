@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { page, tr, logo, href, LANGS, missingNl } from "./src/layout.mjs";
 import { SITE_URL, APP_URL, DEMO_URL } from "./src/config.mjs";
 import { faqList } from "./src/faq.mjs";
-import { PRICE, SMALL_PRICE } from "./src/plans.mjs";
+import { PRICE, SMALL_PRICE, YEARLY_FIRST_YEAR_DISCOUNT } from "./src/plans.mjs";
 import { SECTORS, sectorPath, sectorPage, sectorFaqLd } from "./src/sectors.mjs";
 import { home } from "./src/home.mjs";
 import { pricing, contact, call, template, privacy, terms, notFound } from "./src/pages.mjs";
@@ -18,9 +18,12 @@ const out = "dist";
 rmSync(out, { recursive: true, force: true });
 const write = (file, text) => { mkdirSync(dirname(join(out, file)), { recursive: true }); writeFileSync(join(out, file), text); };
 
+// The yearly discount as a whole percent, from the same price file as the price card.
+const OFF = Math.round(YEARLY_FIRST_YEAR_DISCOUNT * 100);
+
 const routes = [
   { path: "/", render: home, active: "", title: () => "", desc: (t) => t("جداول شفتات لكل عمل يعتمد على الشفتات — فنادق، مطاعم، مستشفيات، أمن، وشركات توظيف: طلبات كل موقع عبر رابط، توزيع بالسحب، منع الحجز المزدوج، وساعات الشهر جاهزة. جرّبه مجانًا 7 أيام.", "Shift scheduling for any business that runs on shifts — hotels, restaurants, healthcare, security and staffing agencies: requests by link, drag-and-drop scheduling, no double bookings, monthly hours ready. Free for 7 days.") },
-  { path: "/pricing/", render: pricing, active: "pricing", title: (t) => t("الأسعار", "Pricing"), desc: (t) => t("Rosterzo بسعر 49.99€ شهريًا حتى 10 موظفين وموقعين، و4€ لكل موظف شهريًا من 11 موظفًا، بجميع المميزات. خصم 30% على السنة الأولى في الاشتراك السنوي. تجربة مجانية 7 أيام.", "Rosterzo costs €49.99 a month for up to 10 employees and 2 locations, and €4 per employee per month from 11, with every feature included. 30% off the first year on yearly billing. 7-day free trial.") },
+  { path: "/pricing/", render: pricing, active: "pricing", title: (t) => t("الأسعار", "Pricing"), desc: (t) => t(`Rosterzo بسعر ${SMALL_PRICE}€ شهريًا حتى 10 موظفين وموقعين، و${PRICE}€ لكل موظف شهريًا من 11 موظفًا، بجميع المميزات. خصم ${OFF}% على السنة الأولى في الاشتراك السنوي. تجربة مجانية 7 أيام.`, `Rosterzo costs €${SMALL_PRICE} a month for up to 10 employees and 2 locations, and €${PRICE} per employee per month from 11, with every feature included. ${OFF}% off the first year on yearly billing. 7-day free trial.`) },
   { path: "/contact/", render: contact, active: "contact", title: (t) => t("تواصل معنا", "Contact"), desc: (t) => t("تواصل معنا للاشتراك، أو لحجز عرض، أو لطرح أي سؤال عن Rosterzo.", "Contact us to subscribe, book a demo or ask anything about Rosterzo.") },
   { path: "/call/", render: call, active: "", title: (t) => t("احجز مكالمة مجانية", "Book a free call"), desc: (t) => t("احجز مكالمة مجانية مدتها 15 دقيقة مع فريق Rosterzo: نعرض لك البرنامج على حالتك ونجيب عن أسئلتك.", "Book a free 15-minute call with the Rosterzo team: we show you the app on your own case and answer your questions.") },
   { path: "/template/", render: template, active: "", title: (t) => t("قالب جدول شفتات Excel مجاني", "Free Excel shift schedule template"), desc: (t) => t("نزّل قالب Excel مجانيًا لجدول الشفتات الأسبوعي: موظفون، أيام، شفتات، ومجموع الساعات لكل موظف.", "Download a free Excel template for a weekly shift schedule: employees, days, shifts and total hours per employee.") },

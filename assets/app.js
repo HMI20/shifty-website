@@ -69,9 +69,8 @@
       $$("[data-out]", roi).forEach((o) => (o.textContent = v[o.dataset.out]));
       const hours = Math.round(v.hours * 0.7 * 4.33);
       const saved = Math.round(hours * v.rate);
-      // Same prices as src/plans.mjs: up to 10 employees is a flat 49.99 a month.
-      const small = v.employees <= 10;
-      const cost = small ? 49.99 : v.employees * 4;
+      // The prices come from pricing.js (loaded before this file), the same as the price card.
+      const { small, total: cost } = window.rosterzoPrice(v.employees, false);
       const x = Math.round((saved / cost) * 10) / 10;
       $('[data-res="plan"]', roi).textContent = ar
         ? (small ? `Rosterzo لموقع واحد (حتى 10 موظفين) بسعر ${money(cost)} شهريًا` : `Rosterzo لـ ${v.employees} موظف بسعر ${money(cost)} شهريًا`) + (x >= 1 ? ` — أي أن ما ستوفّره نحو ${x} أضعاف التكلفة.` : ".")
