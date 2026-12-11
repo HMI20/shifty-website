@@ -71,7 +71,7 @@ export function pricingCards(lang) {
             <span>${t("لكل موظف شهريًا", "per employee / month")}</span>
           </div>
         </div>
-        <p class="price-note" data-monthly="${t("يُدفع شهريًا، ويمكنك الإلغاء في أي وقت", "Billed monthly, cancel anytime")}" data-yearly="${t("خصم 30% على السنة الأولى عند الدفع السنوي", "30% off your first year when you pay yearly")}">${t("يُدفع شهريًا، ويمكنك الإلغاء في أي وقت", "Billed monthly, cancel anytime")}</p>
+        <p class="price-note" data-monthly="${t("يُدفع شهريًا، ويمكنك الإلغاء في أي وقت", "Billed monthly, cancel anytime")}" data-yearly="${t("خصم 30% على السنة الأولى عند الدفع السنوي، ثم يتجدد بالسعر العادي", "30% off your first year when you pay yearly, then it renews at the regular price")}">${t("يُدفع شهريًا، ويمكنك الإلغاء في أي وقت", "Billed monthly, cancel anytime")}</p>
         <label class="calc">
           <span>${t("عدد موظفيك", "Your employees")}: <output data-emp>20</output></span>
           <input type="range" min="1" max="200" value="20" data-emp-range aria-label="${t("عدد موظفيك", "Your employees")}">

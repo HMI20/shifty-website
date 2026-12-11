@@ -79,9 +79,6 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o).repl
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b1430">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/styles.css?v=${V}">
 <script defer src="/assets/pricing.js?v=${V}"></script>
 <script defer src="/assets/app.js?v=${V}"></script>
