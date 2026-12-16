@@ -129,18 +129,18 @@ ${body}
       <p class="foot-eu">🇪🇺 ${t("بياناتك مخزَّنة على خوادم في أوروبا", "Your data is stored on servers in Europe")}</p>
     </div>
     <div>
-      <h4>${t("المنتج", "Product")}</h4>
+      <h2 class="foot-h">${t("المنتج", "Product")}</h2>
       <a href="${href(lang, "/")}#features">${t("المميزات", "Features")}</a>
       <a href="${href(lang, "/pricing/")}">${t("الأسعار", "Pricing")}</a>
       <a href="${DEMO_URL}" target="_blank" rel="noopener">${t("العرض المباشر", "Live demo")}</a>
       <a href="${APP_URL}">${t("الدخول إلى البرنامج", "Log in")}</a>
     </div>
     ${lang === "nl" ? `<div>
-      <h4>Sectoren</h4>
+      <h2 class="foot-h">Sectoren</h2>
       ${SECTORS.map((s) => `<a href="/nl${sectorPath(s)}">${s.title}</a>`).join("\n      ")}
     </div>` : ""}
     <div>
-      <h4>${t("الشركة", "Company")}</h4>
+      <h2 class="foot-h">${t("الشركة", "Company")}</h2>
       <a href="${href(lang, "/contact/")}">${t("تواصل معنا", "Contact")}</a>
       <a href="${href(lang, "/call/")}">${t("احجز مكالمة 15 دقيقة", "Book a 15-minute call")}</a>
       <a href="${href(lang, "/template/")}">${t("قالب جدول Excel مجاني", "Free Excel schedule template")}</a>
