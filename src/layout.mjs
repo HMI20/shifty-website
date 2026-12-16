@@ -1,4 +1,4 @@
-import { SITE_URL, APP_URL, SIGNUP_URL, DEMO_URL } from "./config.mjs";
+import { SITE_URL, APP_URL, SIGNUP_URL, DEMO_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION, SENTRY_DSN } from "./config.mjs";
 import { NL, NL_PATTERNS } from "./nl.mjs";
 import { SECTORS, sectorPath } from "./sectors.mjs";
 import { COMPANY } from "./company.mjs";
@@ -33,6 +33,15 @@ export const logo = (size = 34) => `
   <rect x="9" y="25" width="19" height="5" rx="2.5" fill="#c9b8ff"/>
   <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#2b5cff"/><stop offset="1" stop-color="#1235a8"/></linearGradient></defs>
 </svg>`;
+
+// Error monitoring for the website (off while SENTRY_DSN is null): uncaught errors only, sent
+// to Sentry's envelope API without an SDK; no query string, no form contents, at most 5 a page.
+export const monitorScript = (dsn) => {
+  const m = /^(https?):\/\/([^@/]+)@([^/]+)\/(\d+)\/?$/.exec(dsn);
+  if (!m) throw new Error("SENTRY_DSN in src/config.mjs is not a DSN");
+  const url = `${m[1]}://${m[3]}/api/${m[4]}/envelope/?sentry_key=${m[2]}&sentry_version=7`;
+  return `(function(){var n=0;function s(t,v,st){if(n++>=5)return;var id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())).replace(/-/g,"");var e={event_id:id,timestamp:Date.now()/1e3,platform:"javascript",level:"error",environment:"website",request:{url:location.origin+location.pathname},exception:{values:[{type:String(t).slice(0,100),value:String(v).replace(/[\\w.+-]+@[\\w.-]+/g,"[email]").slice(0,1000)}]},extra:{stack:String(st||"").split("?")[0].slice(0,2000)}};fetch(${JSON.stringify(url)},{method:"POST",keepalive:true,body:JSON.stringify({event_id:id})+"\\n"+JSON.stringify({type:"event"})+"\\n"+JSON.stringify(e)}).catch(function(){})}addEventListener("error",function(e){s(e.error&&e.error.name||"Error",e.message,e.error&&e.error.stack)});addEventListener("unhandledrejection",function(e){s("UnhandledRejection",e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack)})})();`;
+};
 
 const OG_LOCALE = { ar: "ar_AR", en: "en_GB", nl: "nl_NL" };
 
@@ -80,6 +89,9 @@ ${jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o).repl
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0b1430">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+${GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}">` : ""}
+${BING_SITE_VERIFICATION ? `<meta name="msvalidate.01" content="${BING_SITE_VERIFICATION}">` : ""}
+${SENTRY_DSN ? `<script>${monitorScript(SENTRY_DSN)}</script>` : ""}
 <link rel="stylesheet" href="/assets/styles.css?v=${V}">
 <script defer src="/assets/pricing.js?v=${V}"></script>
 <script defer src="/assets/app.js?v=${V}"></script>
