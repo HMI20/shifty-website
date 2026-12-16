@@ -501,7 +501,7 @@ dl.company .pending { color: var(--muted); font-style: italic; }
 
 /* Pricing: the two prices side by side; the one that applies to the chosen headcount is lit. */
 .tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.tier { border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; opacity: .6; transition: opacity .15s, border-color .15s, background .15s; }
+.tier { border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; transition: border-color .15s, background .15s; }
 .tier.on { border-color: var(--blue); background: var(--blue-soft); opacity: 1; }
 .tier small { font-weight: 700; color: var(--text); }
 .tier b { font-size: clamp(26px, 8vw, 38px); line-height: 1.1; unicode-bidi: isolate; white-space: nowrap; }
