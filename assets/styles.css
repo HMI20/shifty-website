@@ -377,7 +377,7 @@ dl.company .pending { color: var(--muted); font-style: italic; }
 
 /* rules */
 .demo-rules { padding: 14px; display: grid; gap: 10px; }
-.rule-try { display: grid; grid-template-columns: 112px auto 1fr; align-items: center; gap: 10px; opacity: .35; transition: opacity .3s; }
+.rule-try { display: grid; grid-template-columns: 112px auto 1fr; align-items: center; gap: 10px; }
 .rule-try.active, .rule-try.done { opacity: 1; }
 .rt-cell { border: 1px dashed #cfd7e6; border-radius: 9px; padding: 4px 8px; min-height: 46px; display: grid; gap: 2px; transition: background .2s, border-color .2s; }
 .rt-cell small { color: var(--muted); font-size: 10.5px; }
