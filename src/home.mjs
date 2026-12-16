@@ -21,8 +21,8 @@ export function home(lang) {
       points: [t("العميل لا يرى أسماء موظفيك", "Clients never see your employees' names"), t("أرسل الرابط عبر واتساب بضغطة واحدة", "Send the link on WhatsApp in one tap"), t("موقع جدوله ثابت؟ أنشئ له قالبًا مرة واحدة", "Fixed-schedule location? Set a template once"), t("الشفتات غير المسندة إليك تُغلق تلقائيًا", "Shifts that aren't yours close automatically")],
     },
     {
-      id: "rules", tag: t("بلا أخطاء", "Zero mistakes"), demo: rulesDemo(lang),
-      title: t("الأخطاء التي تكلفك مالًا… لم تعد ممكنة.", "The mistakes that cost you money can't happen anymore."),
+      id: "rules", tag: t("قواعد تُفحص تلقائيًا", "Rules checked for you"), demo: rulesDemo(lang),
+      title: t("أخطاء الجدول المكلفة تُرفض قبل حفظها.", "Costly scheduling mistakes are refused before they're saved."),
       text: t("الموظف نفسه في موقعين في الوقت نفسه؟ موظف في شفت أبلغ أنه غير متاح فيه؟ عدد أكبر مما طلبه الفرع أو العميل؟ Rosterzo يرفض ذلك تلقائيًا — لا على الشاشة فقط، بل في قاعدة البيانات نفسها.", "The same person in two places at once? Someone in a shift they said they can't do? More people than the location asked for? Rosterzo refuses all of it — not just on screen, but in the database itself."),
       points: [t("لا حجز مزدوج في أي موقع", "No double booking across any location"), t("الأيام والشفتات غير المتاح فيها كل موظف", "Each employee's unavailable shifts"), t("كل موظف يعمل فقط في المواقع المسموح له بها", "Employees only work at their allowed locations"), t("أثناء السحب، تظهر الخانات غير المسموحة مخططة", "While dragging, blocked cells are striped")],
     },
@@ -47,7 +47,7 @@ export function home(lang) {
   ];
 
   const more = [
-    ["💶", t("قسيمة راتب لكل موظف (PDF)", "A payslip for every employee (PDF)")],
+    ["📤", t("الساعات المعتمدة إلى نظام الرواتب لديك (Nmbrs وLoket وAFAS وExact)", "Approved hours to your payroll system (Nmbrs, Loket, AFAS, Exact)")],
     ["🌴", t("رصيد الإجازات بالساعات حسب القانون الهولندي", "Leave balances in hours, Dutch rules")],
     ["📷", t("صورة الجدول للطباعة أو المشاركة", "Schedule image to print or share")],
     ["📋", t("نسخ الأسبوع الماضي", "Copy last week")],
@@ -66,7 +66,7 @@ export function home(lang) {
     <div class="hero-copy">
       <span class="pill">🎁 ${t("تجربة مجانية 7 أيام — دون بطاقة ائتمان", "7-day free trial — no credit card")}</span>
       <h1>${t("جداول الشفتات لكل مواقع عملك<br><span class=\"grad\">في دقائق، لا ساعات.</span>", "Shift schedules for every location.<br><span class=\"grad\">Done in minutes, not hours.</span>")}</h1>
-      <p class="lead">${t("Rosterzo لكل عمل يعتمد على الشفتات: فنادق، مطاعم، مستشفيات، أمن، مخازن، وشركات التوظيف التي توزّع موظفيها على أكثر من موقع. كل موقع يطلب العدد الذي يحتاجه، وأنت توزّع بالسحب، والبرنامج يمنع أي خطأ ويحسب الساعات تلقائيًا.", "Rosterzo is for any business that runs on shifts: hotels, restaurants, healthcare, security, warehouses, and staffing agencies placing people across many sites. Each location asks for the people it needs, you assign with drag and drop, and Rosterzo blocks mistakes and counts the hours for you.")}</p>
+      <p class="lead">${t("Rosterzo لكل عمل يعتمد على الشفتات: فنادق، مطاعم، مستشفيات، أمن، مخازن، وشركات التوظيف التي توزّع موظفيها على أكثر من موقع. كل موقع يطلب العدد الذي يحتاجه، وأنت توزّع بالسحب، والبرنامج يرفض التعارضات ويحسب الساعات تلقائيًا.", "Rosterzo is for any business that runs on shifts: hotels, restaurants, healthcare, security, warehouses, and staffing agencies placing people across many sites. Each location asks for the people it needs, you assign with drag and drop, and Rosterzo refuses clashes and counts the hours for you.")}</p>
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="${SIGNUP_URL}">${t("ابدأ تجربتك المجانية", "Start your free trial")} <span class="arr">${t("←", "→")}</span></a>
         <a class="btn btn-glass btn-lg" href="${DEMO_URL}" target="_blank" rel="noopener">▶ ${t("جرّبه الآن دون تسجيل", "Try it now — no signup")}</a>
@@ -86,7 +86,7 @@ export function home(lang) {
 <section class="strip">
   <div class="wrap strip-in">
     <div><b>7</b><span>${t("أيام تجربة مجانية", "free trial days")}</span></div>
-    <div><b>0</b><span>${t("حجز مزدوج", "double bookings")}</span></div>
+    <div><b>30</b><span>${t("يومًا لضمان استرداد المبلغ", "days money-back guarantee")}</span></div>
     <div><b>4</b><span>${t("شفتات في اليوم كحد أقصى، بمواعيد كل موقع", "shifts a day at most, timed per location")}</span></div>
     <div><b>3</b><span>${t("لغات: العربية والإنجليزية والهولندية", "languages: Arabic, English, Dutch")}</span></div>
   </div>
@@ -209,7 +209,7 @@ export function home(lang) {
   <div class="wrap roi-in">
     <div class="roi-copy">
       <h2 class="sec-title">${t("احسب كم ستوفّر", "See how much you'd save")}</h2>
-      <p>${t("حرّك الأرقام بما يناسب شركتك. الحساب تقديري، على افتراض أن Rosterzo يوفّر نحو 70% من وقت إعداد الجداول ومتابعة الساعات.", "Adjust to match your agency. This is an estimate, assuming Rosterzo saves about 70% of the time spent on schedules and hours.")}</p>
+      <p>${t("حرّك الأرقام بما يناسب شركتك. هذا تقدير تقريبي مبني على افتراض (وقت أقل بنحو 70% لإعداد الجداول ومتابعة الساعات)، وليس نتيجة مقاسة.", "Adjust to match your agency. This is a rough estimate built on an assumption (about 70% less time on schedules and hours), not a measured result.")}</p>
     </div>
     <form class="roi-card" data-roi onsubmit="return false">
       <label>${t("عدد الموظفين", "Employees")} <output data-out="employees">25</output><input type="range" name="employees" min="1" max="200" value="25"></label>
@@ -232,7 +232,7 @@ export function home(lang) {
       <thead><tr><th></th><th>${t("Excel + واتساب", "Spreadsheets + WhatsApp")}</th><th class="us">${t("Rosterzo", "Rosterzo")}</th></tr></thead>
       <tbody>
         <tr><td>${t("طلبات الفروع والعملاء", "Location requests")}</td><td>${t("مكالمات ورسائل", "Calls and messages")}</td><td class="us">${t("رابط لكل موقع", "A link per location")}</td></tr>
-        <tr><td>${t("الحجز المزدوج", "Double bookings")}</td><td>${t("يحدث دون أن ينتبه أحد", "Happen unnoticed")}</td><td class="us">${t("مستحيل", "Impossible")}</td></tr>
+        <tr><td>${t("الحجز المزدوج", "Double bookings")}</td><td>${t("يحدث دون أن ينتبه أحد", "Happen unnoticed")}</td><td class="us">${t("تُرفض عند الحفظ", "Refused when saving")}</td></tr>
         <tr><td>${t("ساعات الشهر", "Monthly hours")}</td><td>${t("يوم كامل من الحسابات", "A full day of maths")}</td><td class="us">${t("جاهزة + Excel", "Ready + Excel")}</td></tr>
         <tr><td>${t("آخر نسخة", "Latest version")}</td><td>${t("مَن لديه الملف؟", "Who has the sheet?")}</td><td class="us">${t("متزامن لحظيًا", "Live on every screen")}</td></tr>
         <tr><td>${t("وصول الجدول للموظفين", "Getting the schedule to staff")}</td><td>${t("صور ورسائل واتساب", "Photos and WhatsApp messages")}</td><td class="us">${t("حساب لكل موظف", "An account for every employee")}</td></tr>

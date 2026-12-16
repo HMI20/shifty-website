@@ -1,6 +1,7 @@
 import { SITE_URL, APP_URL, SIGNUP_URL, DEMO_URL } from "./config.mjs";
 import { NL, NL_PATTERNS } from "./nl.mjs";
 import { SECTORS, sectorPath } from "./sectors.mjs";
+import { COMPANY } from "./company.mjs";
 
 // Changes on every build so browsers fetch the new CSS/JS instead of a cached copy.
 const V = Date.now().toString(36);
@@ -133,9 +134,11 @@ ${body}
       <a href="${href(lang, "/template/")}">${t("قالب جدول Excel مجاني", "Free Excel schedule template")}</a>
       <a href="${href(lang, "/privacy/")}">${t("الخصوصية", "Privacy")}</a>
       <a href="${href(lang, "/terms/")}">${t("الشروط", "Terms")}</a>
+      <a href="${href(lang, "/refund/")}">${t("سياسة الاسترداد", "Refund policy")}</a>
+      <a href="${href(lang, "/cookies/")}">${t("ملفات تعريف الارتباط", "Cookies")}</a>
     </div>
   </div>
-  <div class="wrap foot-bottom">© <span data-year>2026</span> ${t("Rosterzo", "Rosterzo")}. ${t("جميع الحقوق محفوظة.", "All rights reserved.")}</div>
+  <div class="wrap foot-bottom">© <span data-year>2026</span> ${COMPANY.legalName || "Rosterzo"}. ${t("جميع الحقوق محفوظة.", "All rights reserved.")}${COMPANY.kvk ? ` · ${t("رقم السجل التجاري", "KvK")} ${COMPANY.kvk}` : ""}${COMPANY.vat ? ` · ${t("رقم الضريبة", "VAT")} ${COMPANY.vat}` : ""} · <a href="${href(lang, "/contact/")}#company">${t("بيانات الشركة", "Company details")}</a></div>
 </footer>
 </body>
 </html>

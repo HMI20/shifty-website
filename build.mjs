@@ -8,7 +8,9 @@ import { faqList } from "./src/faq.mjs";
 import { PRICE, SMALL_PRICE, YEARLY_FIRST_YEAR_DISCOUNT } from "./src/plans.mjs";
 import { SECTORS, sectorPath, sectorPage, sectorFaqLd } from "./src/sectors.mjs";
 import { home } from "./src/home.mjs";
-import { pricing, contact, call, template, privacy, terms, notFound } from "./src/pages.mjs";
+import { pricing, contact, call, template, notFound } from "./src/pages.mjs";
+import { privacy, terms, refund, cookies } from "./src/legal.mjs";
+import { missingCompany } from "./src/company.mjs";
 import { testPricing } from "./tools/test-pricing.mjs";
 
 // A wrong price formula stops the build (throws).
@@ -27,8 +29,10 @@ const routes = [
   { path: "/contact/", render: contact, active: "contact", title: (t) => t("تواصل معنا", "Contact"), desc: (t) => t("تواصل معنا للاشتراك، أو لحجز عرض، أو لطرح أي سؤال عن Rosterzo.", "Contact us to subscribe, book a demo or ask anything about Rosterzo.") },
   { path: "/call/", render: call, active: "", title: (t) => t("احجز مكالمة مجانية", "Book a free call"), desc: (t) => t("احجز مكالمة مجانية مدتها 15 دقيقة مع فريق Rosterzo: نعرض لك البرنامج على حالتك ونجيب عن أسئلتك.", "Book a free 15-minute call with the Rosterzo team: we show you the app on your own case and answer your questions.") },
   { path: "/template/", render: template, active: "", title: (t) => t("قالب جدول شفتات Excel مجاني", "Free Excel shift schedule template"), desc: (t) => t("نزّل قالب Excel مجانيًا لجدول الشفتات الأسبوعي: موظفون، أيام، شفتات، ومجموع الساعات لكل موظف.", "Download a free Excel template for a weekly shift schedule: employees, days, shifts and total hours per employee.") },
-  { path: "/privacy/", render: privacy, active: "", title: (t) => t("سياسة الخصوصية", "Privacy policy"), desc: (t) => t("كيف يتعامل Rosterzo مع بياناتك.", "How Rosterzo handles your data.") },
-  { path: "/terms/", render: terms, active: "", title: (t) => t("شروط الاستخدام", "Terms of use"), desc: (t) => t("شروط استخدام Rosterzo والتجربة المجانية.", "Rosterzo terms of use and free trial.") },
+  { path: "/privacy/", render: privacy, active: "", title: (t) => t("سياسة الخصوصية", "Privacy policy"), desc: (t) => t("كيف يتعامل Rosterzo مع البيانات: المسؤول، والأساس القانوني، ومدة الاحتفاظ، والمعالجون الفرعيون، وحقوقك.", "How Rosterzo handles data: controller, legal bases, retention, subprocessors and your rights.") },
+  { path: "/terms/", render: terms, active: "", title: (t) => t("الشروط والأحكام", "Terms and conditions"), desc: (t) => t("شروط Rosterzo: التجربة، والباقات، والأسعار والضريبة، والفوترة، والتجديد، والإلغاء، والبيانات، والمسؤولية.", "Rosterzo terms: trial, plans, prices and VAT, invoicing, renewal, cancellation, data and liability.") },
+  { path: "/refund/", render: refund, active: "", title: (t) => t("سياسة الاسترداد", "Refund policy"), desc: (t) => t("ضمان استرداد المبلغ خلال 30 يومًا لأول اشتراك مدفوع: الشروط وكيفية الطلب.", "The 30-day money-back guarantee on the first paid subscription: conditions and how to ask.") },
+  { path: "/cookies/", render: cookies, active: "", title: (t) => t("ملفات تعريف الارتباط", "Cookies"), desc: (t) => t("لا يستخدم موقع Rosterzo ملفات تعريف ارتباط ولا أدوات تتبع.", "The Rosterzo website uses no cookies and no tracking.") },
 ];
 
 // What search engines and AI assistants read about the product (schema.org).
@@ -67,6 +71,8 @@ for (const s of SECTORS)
 write("404.html", page({ lang: "ar", path: "/", title: "404", description: "", body: notFound("ar") }));
 write("en/404.html", page({ lang: "en", path: "/", title: "404", description: "", body: notFound("en") }));
 write("nl/404.html", page({ lang: "nl", path: "/", title: "404", description: "", body: notFound("nl") }));
+// The company details still to fill in (src/company.mjs): shown as "after registration".
+if (missingCompany().length) console.warn("Company details not filled in yet (src/company.mjs):", missingCompany().join(", "));
 if (missingNl.size) {
   console.error("Dutch text missing in src/nl.mjs for:\n" + JSON.stringify([...missingNl], null, 1));
   process.exit(1);
@@ -74,6 +80,8 @@ if (missingNl.size) {
 
 cpSync("assets", join(out, "assets"), { recursive: true });
 write("assets/favicon.svg", logo(40).replace('class="logo-mark" width="40" height="40" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""));
+// Arabic lives at the root; /ar and /ar/... (typed or linked from elsewhere) go there.
+write("_redirects", "/ar / 301\n/ar/ / 301\n/ar/* /:splat 301\n");
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // A plain summary for AI assistants (llmstxt.org): what the product is, for whom, prices, links.
 write("llms.txt", `# Rosterzo
@@ -83,11 +91,11 @@ write("llms.txt", `# Rosterzo
 ## What it does
 - Weekly schedule board per location: drag employees into shifts, or tap to fill on a phone.
 - Each location or client gets a private link to send how many people it needs per shift; changes after sending need the company's approval.
-- Blocks double bookings across locations, unavailable employees and overfilled shifts (enforced in the database).
+- Refuses double bookings across locations, unavailable employees, overfilled shifts and less than 11 hours' rest (checked in the database when a shift is saved).
 - 1 to 4 shifts a day per location, each with its own times; fixed weekly templates.
 - Monthly hours per employee and per location, with Excel download; early/late hour corrections.
 - Employee accounts: each employee sees only their own shifts, monthly hours and availability on their phone, so the schedule no longer goes out as photos on WhatsApp.
-- Payslips for every employee (PDF): the company sets its own pay lines; Rosterzo does not calculate tax.
+- Payroll export: approved hours (never amounts) to the customer's payroll system as a file for Nmbrs, Loket.nl, AFAS or Exact. Rosterzo does not run payroll, calculate tax or issue legal Dutch payslips (loonstroken); any in-app pay overview is an indication only.
 - Leave balances in hours under Dutch rules, with requests and approvals.
 - Payment: no online checkout. After the 7-day trial the account is paused for editing until you subscribe; to subscribe, contact us and pay by bank transfer against an invoice.
 - Schedule as an image to share on WhatsApp.

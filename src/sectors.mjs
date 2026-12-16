@@ -10,7 +10,7 @@ export const SECTORS = [
   {
     slug: "roostersoftware-uitzendbureau", icon: "👥", short: "Uitzendbureaus",
     title: "Roostersoftware voor uitzendbureaus",
-    description: "Roostersoftware voor uitzendbureaus en detacheerders: elke klant geeft via een eigen link door hoeveel mensen nodig zijn, u plant met slepen en dubbele boekingen zijn onmogelijk. 7 dagen gratis.",
+    description: "Roostersoftware voor uitzendbureaus en detacheerders: elke klant geeft via een eigen link door hoeveel mensen nodig zijn, u plant met slepen en Rosterzo weigert dubbele boekingen. 7 dagen gratis.",
     lead: "Plaatst u medewerkers bij meerdere klanten? Met Rosterzo geeft elke klant zelf door hoeveel mensen er per dienst nodig zijn, en u vult de week in enkele minuten in.",
     pains: [
       ["📞", "Aanvragen via telefoon, mail en WhatsApp", "Elke klant stuurt zijn behoefte op een andere manier. U typt alles over in een spreadsheet."],
@@ -52,7 +52,7 @@ export const SECTORS = [
     faq: [
       ["Kan ik nachtdiensten plannen die over middernacht lopen?", "Ja. Een dienst kan bijvoorbeeld van 23:00 tot 07:00 lopen. De uren tellen mee op de dag waarop de dienst begint."],
       ["Kunnen medewerkers hun eigen rooster bekijken?", "Ja. Elke medewerker krijgt een eigen account en ziet op de telefoon zijn rooster, zijn uren en zijn beschikbaarheid."],
-      ["Werkt het voor meerdere locaties of praktijken?", "Ja. Alle locaties staan op één bord, elk met eigen diensten en tijden, en een medewerker kan nooit op twee plekken tegelijk staan."],
+      ["Werkt het voor meerdere locaties of praktijken?", "Ja. Alle locaties staan op één bord, elk met eigen diensten en tijden, en Rosterzo weigert een medewerker die op twee plekken tegelijk zou staan."],
     ],
   },
   {

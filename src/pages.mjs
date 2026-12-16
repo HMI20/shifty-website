@@ -2,6 +2,7 @@ import { tr, href } from "./layout.mjs";
 import { SIGNUP_URL, DEMO_URL, SUPABASE_URL, SUPABASE_KEY } from "./config.mjs";
 import { pricingCards, money, priceFor, PRICE, SMALL_PRICE, SMALL_MAX, SMALL_LOCATIONS } from "./plans.mjs";
 import { faq } from "./faq.mjs";
+import { companyDetails } from "./company.mjs";
 
 export function pricing(lang) {
   const t = tr(lang);
@@ -85,6 +86,7 @@ export function contact(lang) {
       </label>
       <label>${t("رسالتك", "Message")}<textarea name="message" rows="5" maxlength="2000"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      ${formNote(lang, t("نستخدم اسمك وبريدك الإلكتروني (إلزاميان) للرد على طلبك فقط، وما تكتبه في الحقول الاختيارية إن ملأتها. نحتفظ بها 12 شهرًا بعد آخر تواصل.", "We use your name and email (required) only to answer your request, plus the optional fields if you fill them in. We keep them for 12 months after our last contact."))}
       <label class="consent"><input type="checkbox" name="consent" required> <span>${t(`أوافق على أن تتواصلوا معي بخصوص طلبي، وفق <a href="${href(lang, "/privacy/")}">سياسة الخصوصية</a>.`, `I agree to be contacted about my request, as described in the <a href="${href(lang, "/privacy/")}">privacy policy</a>.`)}</span></label>
       <button class="btn btn-primary btn-lg btn-block" type="submit">${t("إرسال", "Send")}</button>
       <p class="form-msg" role="status" aria-live="polite"
@@ -101,11 +103,15 @@ export function contact(lang) {
       </div>
       <div class="side-card">
         <h3>⏱️ ${t("نرد بسرعة", "Fast replies")}</h3>
-        <p>${t("نرد على كل رسالة خلال يوم عمل واحد، وغالبًا في اليوم نفسه.", "We answer every message within one business day — usually the same day.")}</p>
+        <p>${t("نسعى إلى الرد على كل رسالة خلال يوم عمل واحد.", "We aim to answer every message within one business day.")}</p>
       </div>
       <div class="side-card">
-        <h3>🇪🇺 ${t("بياناتك آمنة", "Your data is safe")}</h3>
+        <h3>🇪🇺 ${t("كيف نستخدم بياناتك", "How we use your details")}</h3>
         <p>${t("نستخدم بياناتك فقط للرد عليك.", "We only use your details to reply to you.")}</p>
+      </div>
+      <div class="side-card" id="company">
+        <h3>${t("بيانات الشركة", "Company details")}</h3>
+        ${companyDetails(lang)}
       </div>
     </aside>
   </div>
@@ -113,11 +119,14 @@ export function contact(lang) {
 }
 
 // The shared end of the short forms (call, template): spam trap, consent, button, messages.
-const formEnd = (lang, button, ok) => {
+// What the form collects and why, shown above the consent box (privacy by design: say it where the data is typed).
+const formNote = (lang, text) => `<p class="form-note">${text} <a href="${href(lang, "/privacy/")}">${tr(lang)("سياسة الخصوصية", "Privacy policy")}</a></p>`;
+const formEnd = (lang, button, ok, note, consent) => {
   const t = tr(lang);
   return `
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="consent"><input type="checkbox" name="consent" required> <span>${t(`أوافق على أن تتواصلوا معي بخصوص طلبي، وفق <a href="${href(lang, "/privacy/")}">سياسة الخصوصية</a>.`, `I agree to be contacted about my request, as described in the <a href="${href(lang, "/privacy/")}">privacy policy</a>.`)}</span></label>
+      ${formNote(lang, note)}
+      <label class="consent"><input type="checkbox" name="consent" required> <span>${consent || t(`أوافق على أن تتواصلوا معي بخصوص طلبي، وفق <a href="${href(lang, "/privacy/")}">سياسة الخصوصية</a>.`, `I agree to be contacted about my request, as described in the <a href="${href(lang, "/privacy/")}">privacy policy</a>.`)}</span></label>
       <button class="btn btn-primary btn-lg btn-block" type="submit">${button}</button>
       <p class="form-msg" role="status" aria-live="polite"
         data-ok="${ok}"
@@ -172,7 +181,8 @@ export function call(lang) {
         </label>
       </div>
       <label>${t("ما الذي تريد أن نتحدث عنه؟ (اختياري)", "What would you like to talk about? (optional)")}<textarea name="message" rows="3" maxlength="1500"></textarea></label>
-      ${formEnd(lang, t("احجز المكالمة", "Book the call"), t("✓ وصلنا طلبك! سنؤكد لك الموعد بالبريد الإلكتروني خلال يوم عمل واحد.", "✓ Got it! We'll confirm the time by email within one business day."))}
+      ${formEnd(lang, t("احجز المكالمة", "Book the call"), t("✓ وصلنا طلبك! سنؤكد لك الموعد بالبريد الإلكتروني خلال يوم عمل واحد.", "✓ Got it! We'll confirm the time by email within one business day."),
+        t("نستخدم اسمك وبريدك الإلكتروني (إلزاميان) واليوم والوقت واللغة لترتيب المكالمة فقط، وما تكتبه في الحقول الاختيارية إن ملأتها. نحتفظ بها 12 شهرًا بعد آخر تواصل.", "We use your name and email (required) and the day, time and language only to arrange the call, plus the optional fields if you fill them in. We keep them for 12 months after our last contact."))}
     </form>
     <aside class="contact-side">
       <div class="side-card">
@@ -208,7 +218,9 @@ export function template(lang) {
         <label>${t("اسم الشركة", "Company")}<input name="company" maxlength="160" autocomplete="organization"></label>
       </div>
       <label>${t("البريد الإلكتروني", "Email")} *<input name="email" type="email" required maxlength="200" autocomplete="email" dir="ltr"></label>
-      ${formEnd(lang, t("أرسل وأظهر رابط التنزيل", "Send and show the download"), t("✓ شكرًا! القالب جاهز للتنزيل:", "✓ Thanks! Your template is ready:"))}
+      ${formEnd(lang, t("أرسل وأظهر رابط التنزيل", "Send and show the download"), t("✓ شكرًا! القالب جاهز للتنزيل:", "✓ Thanks! Your template is ready:"),
+        t("نستخدم اسمك وبريدك الإلكتروني لنعرف مَن نزّل القالب، ولنراسلك عن Rosterzo إن وافقت. لا نشرة بريدية ولا مشاركة مع أي جهة. نحتفظ بها 12 شهرًا.", "We use your name and email to know who downloaded the template and, if you agree, to email you about Rosterzo. No newsletter, never shared. We keep them for 12 months."),
+        t(`أوافق على أن يراسلني Rosterzo بالبريد الإلكتروني بخصوص القالب وRosterzo، ويمكنني سحب موافقتي في أي وقت (<a href="${href(lang, "/privacy/")}">سياسة الخصوصية</a>).`, `I agree that Rosterzo may email me about the template and Rosterzo. I can withdraw this at any time (<a href="${href(lang, "/privacy/")}">privacy policy</a>).`))}
       <a class="btn btn-primary btn-lg btn-block dl-link" hidden download>⬇ ${t("نزّل القالب (Excel)", "Download the template (Excel)")}</a>
     </form>
     <aside class="contact-side">
@@ -229,39 +241,6 @@ export function template(lang) {
     </aside>
   </div>
 </section>`;
-}
-
-const legal = (lang, title, updated, sections) => {
-  const t = tr(lang);
-  return `
-<section class="page-head"><div class="wrap"><h1>${title}</h1><p class="lead">${t("آخر تحديث", "Last updated")}: ${updated}</p></div></section>
-<section class="legal"><div class="wrap narrow">${sections.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join("")}</div></section>`;
-};
-
-export function privacy(lang) {
-  const t = tr(lang);
-  return legal(lang, t("سياسة الخصوصية", "Privacy policy"), t("20 أكتوبر 2026", "20 October 2026"), [
-    [t("مَن نحن", "Who we are"), t("Rosterzo برنامج لجداول الشفتات لكل عمل يعتمد على الشفتات. توضح هذه السياسة كيف نتعامل مع البيانات في هذا الموقع وفي البرنامج.", "Rosterzo is shift-scheduling software for shift-based businesses. This policy explains how we handle data on this website and in the app.")],
-    [t("البيانات التي نجمعها", "What we collect"), t("من نموذج التواصل: الاسم، والشركة، والبريد الإلكتروني، ورقم الهاتف، وعدد الموظفين، ورسالتك. في البرنامج: البريد الإلكتروني للحساب، وبيانات شركتك التي تدخلها أنت (مواقع العمل، الموظفون، الشفتات، الساعات).", "From the contact form: name, company, email, phone, company size and your message. In the app: your account email and the company data you enter (locations, employees, shifts, hours).")],
-    [t("لماذا نجمعها", "Why"), t("للرد عليك، ولتشغيل البرنامج لك. لا نبيع بياناتك ولا نستخدمها في الإعلانات.", "To reply to you and to run the service for you. We never sell your data or use it for advertising.")],
-    [t("أين تُخزَّن", "Where it is stored"), t("على خوادم Supabase في أوروبا، والموقع مستضاف على Cloudflare. كل شركة ترى بياناتها فقط.", "On Supabase servers in Europe; the website is hosted on Cloudflare. Each company can only access its own data.")],
-    [t("حقوقك", "Your rights"), t("يمكنك طلب نسخة من بياناتك، أو تعديلها، أو حذفها في أي وقت من صفحة التواصل. وإذا كنت في الاتحاد الأوروبي فلك جميع الحقوق الواردة في اللائحة العامة لحماية البيانات (GDPR).", "You can request a copy, correction or deletion of your data at any time via the contact page. If you're in the EU, you have all rights under the GDPR.")],
-    [t("ملفات تعريف الارتباط", "Cookies"), t("هذا الموقع لا يستخدم ملفات تعريف ارتباط للتتبع أو الإعلانات. يحفظ البرنامج فقط ما يلزم لإبقائك مسجَّل الدخول.", "This website uses no tracking or advertising cookies. The app only stores what it needs to keep you signed in.")],
-  ]);
-}
-
-export function terms(lang) {
-  const t = tr(lang);
-  return legal(lang, t("شروط الاستخدام", "Terms of use"), t("11 ديسمبر 2026", "11 December 2026"), [
-    [t("لمن هذه الخدمة", "Who the service is for"), t("Rosterzo خدمة للشركات ولمن يعملون لديها. ليست موجهة للأطفال، ولا يجوز إنشاء حساب لمن هو دون 13 عامًا.", "Rosterzo is for businesses and the people who work for them. It is not meant for children, and no account may be created for anyone under 13.")],
-    [t("التجربة المجانية", "Free trial"), t("تحصل كل شركة جديدة على تجربة مجانية لمدة 7 أيام بجميع المميزات، دون بطاقة ائتمان. بعد التجربة يُغلق الحساب أمام التعديل إلى حين الاشتراك، ولا تُحذف بياناتك.", "Every new company gets a 7-day free trial with all features and no card. Afterwards the account is paused for editing until you subscribe; your data is not deleted.")],
-    [t("الاشتراك والدفع", "Subscription and payment"), t(`للشركات حتى ${SMALL_MAX} موظفين ${money(lang, SMALL_PRICE)} شهريًا (حتى موقعين)، وللشركات من ${SMALL_MAX + 1} موظفًا يُحتسب عن كل موظف يُسجَّل في الشفتات، شهريًا أو سنويًا. للاشتراك السنوي خصم 30% على السنة الأولى فقط، ثم يتجدد بالسعر العادي ما لم نتفق على غير ذلك. الأسعار باليورو ولا تشمل الضريبة، والدفع حاليًا بالتحويل البنكي بفاتورة.`, `Companies with up to ${SMALL_MAX} employees pay ${money(lang, SMALL_PRICE)} a month (up to ${SMALL_LOCATIONS} locations); companies with ${SMALL_MAX + 1} or more are priced per scheduled employee, billed monthly or yearly. Yearly billing gets 30% off the first year only, then renews at the regular price unless agreed otherwise. Prices are in EUR excluding VAT; payment is currently by bank transfer against an invoice.`)],
-    [t("الإلغاء", "Cancellation"), t("يمكنك إلغاء الاشتراك الشهري في أي وقت، ويسري الإلغاء من الشهر التالي.", "Monthly billing can be cancelled anytime, effective from the next billing month.")],
-    [t("ضمان استرداد المبلغ خلال 30 يومًا", "30-day money-back guarantee"), t("إن لم تكن راضيًا عن الخدمة، يمكنك إلغاء اشتراكك خلال 30 يومًا من بداية أول اشتراك مدفوع لك، وطلب الاسترداد من صفحة التواصل. نعيد إليك كامل المبلغ الذي دفعته عن هذا الاشتراك، سواء كان شهريًا أو سنويًا.", "If you're not satisfied with the service, you can cancel within 30 days of the start of your first paid subscription and ask for a refund through the contact page. We refund the full amount you paid for that subscription, whether monthly or yearly.")],
-    [t("بياناتك", "Your data"), t("بياناتك ملك لك. يمكنك طلب نسخة منها أو حذفها في أي وقت.", "Your data belongs to you. You can request an export or deletion at any time.")],
-    [t("الاستخدام المسموح", "Acceptable use"), t("يُمنع استخدام البرنامج في أي أمر مخالف للقانون أو محاولة الوصول إلى بيانات شركات أخرى.", "Don't use the service for anything unlawful or try to access other companies' data.")],
-    [t("المسؤولية", "Liability"), t("نبذل كل ما في وسعنا ليبقى البرنامج متاحًا وبياناتك آمنة، لكن البرنامج يُقدَّم «كما هو». قد تُحدَّث هذه الشروط، وسنبلغك بأي تغيير مهم.", "We do our best to keep the service running and your data safe, but it is provided “as is”. These terms may be updated; we'll tell you about important changes.")],
-  ]);
 }
 
 export function notFound(lang) {
