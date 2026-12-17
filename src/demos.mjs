@@ -137,7 +137,7 @@ export function syncDemo(lang) {
   const P = people(t);
   const s = shifts(t);
   const col = () => s.map((sn, i) => `<div class="sy-row"><span class="sh-${i}">${sn}</span><span class="sy-cell" data-sync="${i}">${i === 0 ? chip(P[0]) : ""}</span></div>`).join("");
-  return `<div class="demo demo-sync" data-demo="sync" role="img" aria-label="${t("يظهر التعديل على جميع الأجهزة في اللحظة نفسها", "Changes appear on every device instantly")}">
+  return `<div class="demo demo-sync" data-demo="sync" role="img" aria-label="${t("يظهر التعديل على جميع الأجهزة خلال ثوانٍ", "Changes appear on every device within seconds")}">
     <div class="laptop"><div class="lp-screen"><div class="sy-title">💻 ${t("المكتب", "Office")}</div>${col()}</div><div class="lp-base"></div></div>
     <div class="sync-wave" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="phone sm"><div class="phone-notch"></div><div class="sy-title">📱 ${t("وأنت خارج المكتب", "On the go")}</div>${col()}</div>

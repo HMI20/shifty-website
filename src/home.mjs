@@ -12,7 +12,7 @@ export function home(lang) {
       id: "board", tag: t("اللوحة", "The board"), demo: boardDemo(lang),
       title: t("اسحب الاسم، ضعه في الشفت، وانتهى الأمر.", "Drag a name into a shift. Done."),
       text: t("جميع مواقع عملك وجميع موظفيك في شاشة واحدة. الأسبوع كله أمامك: الصباح والمساء والليل. اسحب أي موظف إلى أي شفت، أو اضغط على الخانة واختر من الهاتف.", "All your locations and all your people on one screen. The whole week at a glance — morning, evening and night. Drag anyone into any shift, or tap a cell and pick from your phone."),
-      points: [t("لكل موظف لون، فتميّزه بنظرة", "Every employee gets a colour you spot instantly"), t("عدّاد لكل شفت: المغطى من المطلوب", "Every shift shows filled vs requested"), t("الشفتات المتتالية تُدمج في اسم واحد ممتد", "Back-to-back shifts merge into one long bar"), t("انسخ الأسبوع الماضي بضغطة واحدة", "Copy last week in one click")],
+      points: [t("لكل موظف لون، فتميّزه بسهولة", "Every employee gets their own colour, easy to spot"), t("عدّاد لكل شفت: المغطى من المطلوب", "Every shift shows filled vs requested"), t("الشفتات المتتالية تُدمج في اسم واحد ممتد", "Back-to-back shifts merge into one long bar"), t("انسخ الأسبوع الماضي بضغطة واحدة", "Copy last week in one click")],
     },
     {
       id: "hotel", tag: t("رابط لكل موقع", "Location link"), demo: hotelDemo(lang),
@@ -234,7 +234,7 @@ export function home(lang) {
         <tr><td>${t("طلبات الفروع والعملاء", "Location requests")}</td><td>${t("مكالمات ورسائل", "Calls and messages")}</td><td class="us">${t("رابط لكل موقع", "A link per location")}</td></tr>
         <tr><td>${t("الحجز المزدوج", "Double bookings")}</td><td>${t("يحدث دون أن ينتبه أحد", "Happen unnoticed")}</td><td class="us">${t("تُرفض عند الحفظ", "Refused when saving")}</td></tr>
         <tr><td>${t("ساعات الشهر", "Monthly hours")}</td><td>${t("يوم كامل من الحسابات", "A full day of maths")}</td><td class="us">${t("جاهزة + Excel", "Ready + Excel")}</td></tr>
-        <tr><td>${t("آخر نسخة", "Latest version")}</td><td>${t("مَن لديه الملف؟", "Who has the sheet?")}</td><td class="us">${t("متزامن لحظيًا", "Live on every screen")}</td></tr>
+        <tr><td>${t("آخر نسخة", "Latest version")}</td><td>${t("مَن لديه الملف؟", "Who has the sheet?")}</td><td class="us">${t("يتحدّث على كل الشاشات خلال ثوانٍ", "Updated on every screen within seconds")}</td></tr>
         <tr><td>${t("وصول الجدول للموظفين", "Getting the schedule to staff")}</td><td>${t("صور ورسائل واتساب", "Photos and WhatsApp messages")}</td><td class="us">${t("حساب لكل موظف", "An account for every employee")}</td></tr>
         <tr><td>${t("من الهاتف", "From your phone")}</td><td>${t("صعب جدًا", "Painful")}</td><td class="us">${t("مصمَّم له", "Built for it")}</td></tr>
       </tbody>
