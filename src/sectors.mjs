@@ -10,7 +10,7 @@ export const SECTORS = [
   {
     slug: "roostersoftware-uitzendbureau", icon: "👥", short: "Uitzendbureaus",
     title: "Roostersoftware voor uitzendbureaus",
-    description: "Roostersoftware voor uitzendbureaus en detacheerders: elke klant geeft via een eigen link door hoeveel mensen nodig zijn, u plant met slepen en Rosterzo weigert dubbele boekingen. 7 dagen gratis.",
+    description: "Roostersoftware voor uitzendbureaus en detacheerders: elke klant geeft via een eigen link door hoeveel mensen nodig zijn, u plant met slepen en Rosterzo waarschuwt voor en blokkeert dubbele boekingen. 7 dagen gratis.",
     lead: "Plaatst u medewerkers bij meerdere klanten? Met Rosterzo geeft elke klant zelf door hoeveel mensen er per dienst nodig zijn, en u vult de week in enkele minuten in.",
     pains: [
       ["📞", "Aanvragen via telefoon, mail en WhatsApp", "Elke klant stuurt zijn behoefte op een andere manier. U typt alles over in een spreadsheet."],
@@ -19,9 +19,9 @@ export const SECTORS = [
       ["🧮", "Uren uitzoeken aan het einde van de maand", "Per klant en per medewerker de uren optellen kost elke maand een dag."],
     ],
     fixes: [
-      ["Een privélink per klant", "Uw klant opent de link op een telefoon, zonder account, en vult per dienst het aantal mensen in. Het staat direct op uw bord. De klant ziet nooit de namen van uw medewerkers."],
+      ["Een privélink per klant", "Uw klant opent de link op een telefoon, zonder account, en vult per dienst het aantal mensen in. Binnen enkele seconden staat het op uw bord. De klant ziet nooit de namen van uw medewerkers."],
       ["Wijzigingen wachten op uw akkoord", "Past een klant de aanvraag aan nadat die is verstuurd? Dan ziet u precies wat er verandert en keurt u het goed of af. Dagen die voorbij zijn, kunnen niet meer worden gewijzigd."],
-      ["Geen dubbele boekingen, bij geen enkele klant", "Rosterzo controleert op tijd over al uw klanten heen. Wie al ergens werkt, kan niet op hetzelfde moment elders worden ingepland."],
+      ["Waarschuwing en blokkade bij dubbele boekingen, over al uw klanten heen", "Rosterzo controleert bij het opslaan op tijd over al uw klanten heen. Wie al ergens werkt, wordt niet op hetzelfde moment elders ingepland: u krijgt een melding en de planning wordt geweigerd."],
       ["Maanduren per klant en per medewerker", "De uren staan klaar zodra de maand om is, met een Excel-download. Het overzicht per klant bevat geen namen van medewerkers, zodat u het kunt doorsturen."],
       ["Medewerkers zien hun eigen rooster", "Elke medewerker krijgt een eigen account op de telefoon: rooster, uren en beschikbaarheid."],
     ],

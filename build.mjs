@@ -24,7 +24,7 @@ const write = (file, text) => { mkdirSync(dirname(join(out, file)), { recursive:
 const OFF = Math.round(YEARLY_FIRST_YEAR_DISCOUNT * 100);
 
 const routes = [
-  { path: "/", render: home, active: "", title: () => "", desc: (t) => t("جداول شفتات لكل عمل يعتمد على الشفتات — فنادق، مطاعم، مستشفيات، أمن، وشركات توظيف: طلبات كل موقع عبر رابط، توزيع بالسحب، منع الحجز المزدوج، وساعات الشهر جاهزة. جرّبه مجانًا 7 أيام.", "Shift scheduling for any business that runs on shifts — hotels, restaurants, healthcare, security and staffing agencies: requests by link, drag-and-drop scheduling, no double bookings, monthly hours ready. Free for 7 days.") },
+  { path: "/", render: home, active: "", title: () => "", desc: (t) => t("جداول شفتات لكل عمل يعتمد على الشفتات — فنادق، مطاعم، مستشفيات، أمن، وشركات توظيف: طلبات كل موقع عبر رابط، توزيع بالسحب، تحذير ومنع للحجز المزدوج، وساعات الشهر جاهزة. جرّبه مجانًا 7 أيام.", "Shift scheduling for any business that runs on shifts — hotels, restaurants, healthcare, security and staffing agencies: requests by link, drag-and-drop scheduling, double bookings warned about and blocked, monthly hours ready. Free for 7 days.") },
   { path: "/pricing/", render: pricing, active: "pricing", title: (t) => t("الأسعار", "Pricing"), desc: (t) => t(`Rosterzo بسعر ${SMALL_PRICE}€ شهريًا حتى 10 موظفين وموقعين، و${PRICE}€ لكل موظف شهريًا من 11 موظفًا، بجميع المميزات. خصم ${OFF}% على السنة الأولى في الاشتراك السنوي. تجربة مجانية 7 أيام.`, `Rosterzo costs €${SMALL_PRICE} a month for up to 10 employees and 2 locations, and €${PRICE} per employee per month from 11, with every feature included. ${OFF}% off the first year on yearly billing. 7-day free trial.`) },
   { path: "/contact/", render: contact, active: "contact", title: (t) => t("تواصل معنا", "Contact"), desc: (t) => t("تواصل معنا للاشتراك، أو لحجز عرض، أو لطرح أي سؤال عن Rosterzo.", "Contact us to subscribe, book a demo or ask anything about Rosterzo.") },
   { path: "/call/", render: call, active: "", title: (t) => t("احجز مكالمة مجانية", "Book a free call"), desc: (t) => t("احجز مكالمة مجانية مدتها 15 دقيقة مع فريق Rosterzo: نعرض لك البرنامج على حالتك ونجيب عن أسئلتك.", "Book a free 15-minute call with the Rosterzo team: we show you the app on your own case and answer your questions.") },
@@ -91,7 +91,7 @@ write("llms.txt", `# Rosterzo
 ## What it does
 - Weekly schedule board per location: drag employees into shifts, or tap to fill on a phone.
 - Each location or client gets a private link to send how many people it needs per shift; changes after sending need the company's approval.
-- Refuses double bookings across locations, unavailable employees, overfilled shifts and less than 11 hours' rest (checked in the database when a shift is saved).
+- Warns about and blocks double bookings across locations, unavailable employees, overfilled shifts and less than 11 hours' rest (checked in the database when a shift is saved; a rest exception needs a confirmed, logged override).
 - 1 to 4 shifts a day per location, each with its own times; fixed weekly templates.
 - Monthly hours per employee and per location, with Excel download; early/late hour corrections.
 - Employee accounts: each employee sees only their own shifts, monthly hours and availability on their phone, so the schedule no longer goes out as photos on WhatsApp.

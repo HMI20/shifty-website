@@ -235,7 +235,7 @@ export function template(lang) {
       </div>
       <div class="side-card">
         <h3>🚀 ${t("حين يضيق بك Excel", "When Excel gets too small")}</h3>
-        <p>${t("Rosterzo يمنع الحجز المزدوج، ويستقبل طلبات المواقع عبر رابط، ويحسب ساعات الشهر تلقائيًا.", "Rosterzo blocks double bookings, takes location requests by link and counts the month's hours for you.")}</p>
+        <p>${t("Rosterzo ينبّهك ويمنع الحجز المزدوج قبل الحفظ، ويستقبل طلبات المواقع عبر رابط، ويحسب ساعات الشهر تلقائيًا.", "Rosterzo warns about and blocks double bookings before they're saved, takes location requests by link and counts the month's hours for you.")}</p>
         <a class="btn btn-primary btn-block" href="${SIGNUP_URL}">${t("ابدأ مجانًا", "Start free")}</a>
       </div>
     </aside>

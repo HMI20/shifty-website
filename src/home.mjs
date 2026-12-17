@@ -17,14 +17,14 @@ export function home(lang) {
     {
       id: "hotel", tag: t("رابط لكل موقع", "Location link"), demo: hotelDemo(lang),
       title: t("كل فرع أو عميل يرسل طلباته بنفسه. دون أي مكالمة.", "Each branch or client sends its own requests. No phone calls."),
-      text: t("يحصل كل فرع أو عميل على رابط خاص به. يفتحه المدير هناك من الهاتف دون حساب، ويحدد عدد الأشخاص الذين يحتاجهم في كل شفت للأسبوع القادم. يظهر الطلب على لوحتك في اللحظة نفسها.", "Each branch or client gets its own private link. Their manager opens it on a phone — no account — and say how many people they need per shift next week. It lands on your board instantly."),
+      text: t("يحصل كل فرع أو عميل على رابط خاص به. يفتحه المدير هناك من الهاتف دون حساب، ويحدد عدد الأشخاص الذين يحتاجهم في كل شفت للأسبوع القادم. يظهر الطلب على لوحتك خلال ثوانٍ.", "Each branch or client gets its own private link. Their manager opens it on a phone — no account — and say how many people they need per shift next week. It shows on your board within seconds."),
       points: [t("العميل لا يرى أسماء موظفيك", "Clients never see your employees' names"), t("أرسل الرابط عبر واتساب بضغطة واحدة", "Send the link on WhatsApp in one tap"), t("موقع جدوله ثابت؟ أنشئ له قالبًا مرة واحدة", "Fixed-schedule location? Set a template once"), t("الشفتات غير المسندة إليك تُغلق تلقائيًا", "Shifts that aren't yours close automatically")],
     },
     {
       id: "rules", tag: t("قواعد تُفحص تلقائيًا", "Rules checked for you"), demo: rulesDemo(lang),
       title: t("أخطاء الجدول المكلفة تُرفض قبل حفظها.", "Costly scheduling mistakes are refused before they're saved."),
       text: t("الموظف نفسه في موقعين في الوقت نفسه؟ موظف في شفت أبلغ أنه غير متاح فيه؟ عدد أكبر مما طلبه الفرع أو العميل؟ Rosterzo يرفض ذلك تلقائيًا — لا على الشاشة فقط، بل في قاعدة البيانات نفسها.", "The same person in two places at once? Someone in a shift they said they can't do? More people than the location asked for? Rosterzo refuses all of it — not just on screen, but in the database itself."),
-      points: [t("لا حجز مزدوج في أي موقع", "No double booking across any location"), t("الأيام والشفتات غير المتاح فيها كل موظف", "Each employee's unavailable shifts"), t("كل موظف يعمل فقط في المواقع المسموح له بها", "Employees only work at their allowed locations"), t("أثناء السحب، تظهر الخانات غير المسموحة مخططة", "While dragging, blocked cells are striped")],
+      points: [t("يحذّرك ويمنع الحجز المزدوج بين مواقعك قبل الحفظ", "Warns about and blocks double bookings across your locations before they're saved"), t("الأيام والشفتات غير المتاح فيها كل موظف", "Each employee's unavailable shifts"), t("كل موظف يعمل فقط في المواقع المسموح له بها", "Employees only work at their allowed locations"), t("أثناء السحب، تظهر الخانات غير المسموحة مخططة", "While dragging, blocked cells are striped")],
     },
     {
       id: "hours", tag: t("الساعات", "Hours"), demo: hoursDemo(lang),
@@ -40,8 +40,8 @@ export function home(lang) {
     },
     {
       id: "sync", tag: t("أينما كنت", "Everywhere"), demo: syncDemo(lang),
-      title: t("من المكتب أو من الهاتف. كل شيء متزامن.", "From the office or your phone. Always in sync."),
-      text: t("أي تعديل يظهر على جميع الشاشات المفتوحة في اللحظة نفسها — عندك، وعند زميلك، وعلى هاتفك. لا مزيد من «مَن لديه آخر نسخة من الملف؟».", "Every change shows up on every open screen instantly — yours, your colleague's and your phone. No more “who has the latest version of the sheet?”."),
+      title: t("من المكتب أو من الهاتف، والتحديث مباشر.", "From the office or your phone, updated live."),
+      text: t("أي تعديل يظهر خلال ثوانٍ على الشاشات المفتوحة — عندك، وعند زميلك، وعلى هاتفك. لا مزيد من «مَن لديه آخر نسخة من الملف؟».", "Every change shows up on open screens within seconds — yours, your colleague's and your phone. No more “who has the latest version of the sheet?”."),
       points: [t("واجهة مخصصة للهاتف ببطاقات الأيام", "A phone layout with day cards"), t("لا يحتاج إلى تثبيت", "Nothing to install"), t("بياناتك مخزَّنة في أوروبا ومؤمَّنة", "Data stored securely in Europe")],
     },
   ];
@@ -66,7 +66,7 @@ export function home(lang) {
     <div class="hero-copy">
       <span class="pill">🎁 ${t("تجربة مجانية 7 أيام — دون بطاقة ائتمان", "7-day free trial — no credit card")}</span>
       <h1>${t("جداول الشفتات لكل مواقع عملك<br><span class=\"grad\">في دقائق، لا ساعات.</span>", "Shift schedules for every location.<br><span class=\"grad\">Done in minutes, not hours.</span>")}</h1>
-      <p class="lead">${t("Rosterzo لكل عمل يعتمد على الشفتات: فنادق، مطاعم، مستشفيات، أمن، مخازن، وشركات التوظيف التي توزّع موظفيها على أكثر من موقع. كل موقع يطلب العدد الذي يحتاجه، وأنت توزّع بالسحب، والبرنامج يرفض التعارضات ويحسب الساعات تلقائيًا.", "Rosterzo is for any business that runs on shifts: hotels, restaurants, healthcare, security, warehouses, and staffing agencies placing people across many sites. Each location asks for the people it needs, you assign with drag and drop, and Rosterzo refuses clashes and counts the hours for you.")}</p>
+      <p class="lead">${t("Rosterzo لكل عمل يعتمد على الشفتات: فنادق، مطاعم، مستشفيات، أمن، مخازن، وشركات التوظيف التي توزّع موظفيها على أكثر من موقع. كل موقع يطلب العدد الذي يحتاجه، وأنت توزّع بالسحب، والبرنامج ينبّهك ويمنع التعارضات قبل الحفظ ويحسب الساعات تلقائيًا.", "Rosterzo is for any business that runs on shifts: hotels, restaurants, healthcare, security, warehouses, and staffing agencies placing people across many sites. Each location asks for the people it needs, you assign with drag and drop, and Rosterzo warns about and blocks clashes before they're saved and counts the hours for you.")}</p>
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="${SIGNUP_URL}">${t("ابدأ تجربتك المجانية", "Start your free trial")} <span class="arr">${t("←", "→")}</span></a>
         <a class="btn btn-glass btn-lg" href="${DEMO_URL}" target="_blank" rel="noopener">▶ ${t("جرّبه الآن دون تسجيل", "Try it now — no signup")}</a>
@@ -118,7 +118,7 @@ export function home(lang) {
       ${[
         ["🏥", t("الرعاية الصحية والعيادات", "Healthcare & clinics"),
           t("شفتات على مدار الساعة، وتغييرات في اللحظة الأخيرة، ولا مجال لخطأ في التغطية.", "Shifts around the clock, last-minute changes, and no room for a gap in cover."),
-          t("حتى 4 شفتات في اليوم لكل موقع، وأوقات توفر كل موظف، ومنع تلقائي لأي تعارض.", "Up to 4 shifts a day per site, each employee's availability, and clashes blocked automatically.")],
+          t("حتى 4 شفتات في اليوم لكل موقع، وأوقات توفر كل موظف، وتنبيه ومنع للتعارضات عند الحفظ.", "Up to 4 shifts a day per site, each employee's availability, and clashes flagged and blocked when you save.")],
         ["👥", t("شركات التوظيف", "Staffing agencies"),
           t("كل عميل يرسل طلباته بطريقة مختلفة، ويغيّرها بعد إرسالها.", "Every client sends requests differently, then changes them afterwards."),
           t("رابط خاص لكل عميل يحدد فيه ما يحتاجه، وأي تعديل بعد الإرسال ينتظر موافقتك.", "A private link per client to say what they need, and any change after sending waits for your approval.")],

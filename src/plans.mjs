@@ -29,7 +29,7 @@ export function included(lang) {
   return [
     t("لوحة الأسبوع بالسحب والإفلات", "Drag-and-drop weekly board"),
     t("رابط خاص لكل فرع أو عميل", "Private link for every location"),
-    t("منع الحجز المزدوج والتعارضات", "No double bookings or clashes"),
+    t("تحذير ومنع للحجز المزدوج والتعارضات عند الحفظ", "Warns about and blocks double bookings and clashes when saving"),
     t("جداول ثابتة ومتغيرة لكل موقع", "Fixed and changing schedules"),
     t("ساعات الشهر وتنزيل Excel", "Monthly hours + Excel export"),
     t("تعديل ساعات الحضور المبكر والانصراف المتأخر", "Early/late hours adjustments"),
