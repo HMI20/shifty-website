@@ -107,11 +107,18 @@
       btn.disabled = true;
       say("sending");
       try {
-        const res = await fetch(form.dataset.url, {
-          method: "POST",
-          headers: { apikey: form.dataset.key, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify(body),
-        });
+        // With Turnstile on (data-turnstile), the form goes to our own function, which checks
+        // the token before it stores the lead; without it, straight to the database as before.
+        const checked = form.dataset.turnstile;
+        const token = checked ? (form.elements["cf-turnstile-response"]?.value ?? "") : "";
+        if (checked && !token) { btn.disabled = false; return say("invalid", "err"); }
+        const res = checked
+          ? await fetch(checked, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, token }) })
+          : await fetch(form.dataset.url, {
+            method: "POST",
+            headers: { apikey: form.dataset.key, "Content-Type": "application/json", Prefer: "return=minimal" },
+            body: JSON.stringify(body),
+          });
         if (!res.ok) throw new Error(String(res.status));
         form.classList.add("sent");
         say("ok", "ok");

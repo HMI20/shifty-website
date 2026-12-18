@@ -1,5 +1,12 @@
 import { tr, href } from "./layout.mjs";
-import { SIGNUP_URL, DEMO_URL, SUPABASE_URL, SUPABASE_KEY } from "./config.mjs";
+import { SIGNUP_URL, DEMO_URL, SUPABASE_URL, SUPABASE_KEY, TURNSTILE_SITE_KEY } from "./config.mjs";
+
+// Cloudflare Turnstile (off until TURNSTILE_SITE_KEY is set, see config.mjs): the form then
+// carries the widget and posts to the Pages Function /api/lead, which checks the token.
+const turnstileAttr = TURNSTILE_SITE_KEY ? ` data-turnstile="/api/lead"` : "";
+const turnstileBox = TURNSTILE_SITE_KEY
+  ? `\n      <div class="cf-turnstile" data-sitekey="${TURNSTILE_SITE_KEY}" data-size="flexible"></div>\n      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`
+  : "";
 import { pricingCards, money, priceFor, PRICE, SMALL_PRICE, SMALL_MAX, SMALL_LOCATIONS } from "./plans.mjs";
 import { faq } from "./faq.mjs";
 import { companyDetails } from "./company.mjs";
@@ -67,7 +74,7 @@ export function contact(lang) {
 </section>
 <section class="contact-sec">
   <div class="wrap contact-in">
-    <form class="lead-form" data-lead data-url="${SUPABASE_URL}/rest/v1/leads" data-key="${SUPABASE_KEY}" data-lang="${lang}" novalidate>
+    <form class="lead-form" data-lead data-url="${SUPABASE_URL}/rest/v1/leads" data-key="${SUPABASE_KEY}" data-lang="${lang}"${turnstileAttr} novalidate>
       <label>${t("كيف يمكننا مساعدتك؟", "What can we help with?")}
         <select name="topic">${topics.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>
       </label>
@@ -85,7 +92,7 @@ export function contact(lang) {
         </select>
       </label>
       <label>${t("رسالتك", "Message")}<textarea name="message" rows="5" maxlength="2000"></textarea></label>
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>${turnstileBox}
       ${formNote(lang, t("نستخدم اسمك وبريدك الإلكتروني (إلزاميان) للرد على طلبك فقط، وما تكتبه في الحقول الاختيارية إن ملأتها. نحتفظ بها 12 شهرًا بعد آخر تواصل.", "We use your name and email (required) only to answer your request, plus the optional fields if you fill them in. We keep them for 12 months after our last contact."))}
       <label class="consent"><input type="checkbox" name="consent" required> <span>${t(`أوافق على أن تتواصلوا معي بخصوص طلبي، وفق <a href="${href(lang, "/privacy/")}">سياسة الخصوصية</a>.`, `I agree to be contacted about my request, as described in the <a href="${href(lang, "/privacy/")}">privacy policy</a>.`)}</span></label>
       <button class="btn btn-primary btn-lg btn-block" type="submit">${t("إرسال", "Send")}</button>
@@ -124,7 +131,7 @@ const formNote = (lang, text) => `<p class="form-note">${text} <a href="${href(l
 const formEnd = (lang, button, ok, note, consent) => {
   const t = tr(lang);
   return `
-      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>${turnstileBox}
       ${formNote(lang, note)}
       <label class="consent"><input type="checkbox" name="consent" required> <span>${consent || t(`أوافق على أن تتواصلوا معي بخصوص طلبي، وفق <a href="${href(lang, "/privacy/")}">سياسة الخصوصية</a>.`, `I agree to be contacted about my request, as described in the <a href="${href(lang, "/privacy/")}">privacy policy</a>.`)}</span></label>
       <button class="btn btn-primary btn-lg btn-block" type="submit">${button}</button>
@@ -134,7 +141,7 @@ const formEnd = (lang, button, ok, note, consent) => {
         data-invalid="${t("أدخل اسمك وبريدًا إلكترونيًا صحيحًا، ووافق على التواصل.", "Please enter your name, a valid email, and tick the consent box.")}"
         data-sending="${t("جاري الإرسال…", "Sending…")}"></p>`;
 };
-const formStart = (lang, topic, note) => `<form class="lead-form" data-lead data-url="${SUPABASE_URL}/rest/v1/leads" data-key="${SUPABASE_KEY}" data-lang="${lang}" data-note="${note}" novalidate>
+const formStart = (lang, topic, note) => `<form class="lead-form" data-lead data-url="${SUPABASE_URL}/rest/v1/leads" data-key="${SUPABASE_KEY}" data-lang="${lang}"${turnstileAttr} data-note="${note}" novalidate>
       <input type="hidden" name="topic" value="${topic}">`;
 
 // A 15-minute call. Saved as a lead (topic "demo") with the preferred time in the message;

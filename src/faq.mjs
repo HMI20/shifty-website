@@ -17,7 +17,7 @@ export function faqList(lang, which = "general") {
     [t("هل بياناتي آمنة؟", "Is my data safe?"),
       t("بياناتك مخزَّنة على خوادم في أوروبا، وكل شركة ترى بياناتها فقط — وهذا مؤمَّن في قاعدة البيانات نفسها لا في الواجهة فقط.", "Your data lives on servers in Europe, and each company can only ever see its own data — enforced in the database itself, not just the screen.")],
     [t("هل يُصدر Rosterzo قسائم رواتب رسمية؟", "Does Rosterzo make legal payslips?"),
-      t("لا. يُصدّر Rosterzo الساعات المعتمدة إلى نظام الرواتب لديك (Nmbrs وLoket.nl وAFAS وExact)، ويبقى حساب الراتب والضريبة وقسيمة الراتب الرسمية (loonstrook) لدى مزوّد الرواتب أو المحاسب. أي ملخص راتب داخل البرنامج هو للاسترشاد فقط.", "No. Rosterzo exports approved hours to your payroll system (Nmbrs, Loket.nl, AFAS, Exact). Pay, tax and the legal payslip (loonstrook) stay with your payroll provider or accountant. Any pay overview inside the app is an indication only.")],
+      t("لا. يُصدّر Rosterzo الساعات المعتمدة إلى نظام الرواتب لديك (Nmbrs وLoket.nl وAFAS وExact)، ويبقى حساب الراتب والضريبة وقسيمة الراتب الرسمية (loonstrook) لدى مزوّد الرواتب أو المحاسب. يمكنك رفع القسيمة الرسمية ملف PDF ليراها كل موظف بأمان، قسيمته فقط.", "No. Rosterzo exports approved hours to your payroll system (Nmbrs, Loket.nl, AFAS, Exact). Pay, tax and the legal payslip (loonstrook) stay with your payroll provider or accountant. You can upload the official payslip as a PDF so each employee sees, securely, only their own.")],
     [t("هل يمكنني نقل جداولي السابقة؟", "Can I bring my existing schedules?"),
       t("نعم، تواصل معنا وسنساعدك. وإذا كان في شركتك أكثر من 150 موظفًا فسننقلها نحن بالكامل.", "Yes — just ask and we'll help. For agencies with 150+ employees we import it all for you.")],
   ];

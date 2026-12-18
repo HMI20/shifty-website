@@ -12,9 +12,15 @@ import { pricing, contact, call, template, notFound } from "./src/pages.mjs";
 import { privacy, terms, refund, cookies } from "./src/legal.mjs";
 import { missingCompany } from "./src/company.mjs";
 import { testPricing } from "./tools/test-pricing.mjs";
+import { testLeadFunction } from "./tools/test-lead-function.mjs";
 
 // A wrong price formula stops the build (throws).
 testPricing();
+// The forms' server check (Turnstile) must refuse what it should (throws).
+{
+  const problems = await testLeadFunction();
+  if (problems.length) throw new Error("functions/api/lead.js: " + problems.join("; "));
+}
 
 const out = "dist";
 rmSync(out, { recursive: true, force: true });
@@ -95,7 +101,7 @@ write("llms.txt", `# Rosterzo
 - 1 to 4 shifts a day per location, each with its own times; fixed weekly templates.
 - Monthly hours per employee and per location, with Excel download; early/late hour corrections.
 - Employee accounts: each employee sees only their own shifts, monthly hours and availability on their phone, so the schedule no longer goes out as photos on WhatsApp.
-- Payroll export: approved hours (never amounts) to the customer's payroll system as a file for Nmbrs, Loket.nl, AFAS or Exact. Rosterzo does not run payroll, calculate tax or issue legal Dutch payslips (loonstroken); any in-app pay overview is an indication only.
+- Payroll export: approved hours (never amounts) to the customer's payroll system as a file for Nmbrs, Loket.nl, AFAS or Exact. Rosterzo does not run payroll, calculate tax or issue legal Dutch payslips (loonstroken); the employer can upload the official payslip PDFs from its payroll provider so each employee sees only their own.
 - Leave balances in hours under Dutch rules, with requests and approvals.
 - Payment: no online checkout. After the 7-day trial the account is paused for editing until you subscribe; to subscribe, contact us and pay by bank transfer against an invoice.
 - Schedule as an image to share on WhatsApp.

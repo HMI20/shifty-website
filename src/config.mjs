@@ -14,3 +14,8 @@ export const BING_SITE_VERIFICATION = null;
 // Error monitoring (Sentry, EU region): the project's DSN, e.g. "https://KEY@oNNN.ingest.de.sentry.io/NNN".
 // null = off. Sends only the error, the browser and the page path (no query string, no form data).
 export const SENTRY_DSN = null;
+
+// Cloudflare Turnstile on the forms (bot check). Read from the build's environment, so no
+// key lives in the code: set TURNSTILE_SITE_KEY in the Pages project (and the two secrets
+// functions/api/lead.js needs). Not set = off, and the forms post straight to the database as before.
+export const TURNSTILE_SITE_KEY = (typeof process !== "undefined" && process.env.TURNSTILE_SITE_KEY) || null;
