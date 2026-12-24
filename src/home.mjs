@@ -69,7 +69,7 @@ export function home(lang) {
       t("يسجّل الموظف حضوره وانصرافه من هاتفه، وأنت تعتمد الساعات. لا جهاز تشتريه ولا تركيب.", "Employees clock in and out on their own phone, and you approve the hours. No time clock to buy or install.")],
     [icon('<path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>'),
       t("الاستيراد باستخدام الذكاء الاصطناعي", "Import using AI"),
-      t("أدخل موظفيك ومواقعك باستخدام الذكاء الاصطناعي الخاص بـ Rosterzo أو الأداة المعتمدة في شركتك. تراجع كل شيء وتوافق عليه قبل الحفظ.", "Bring in your employees and locations using Rosterzo's AI or your company's own approved AI. You check and approve everything before it's saved.")],
+      t("يمكنك استيراد موظفيك ومواقعك باستخدام الذكاء الاصطناعي. تراجع كل شيء وتوافق عليه قبل الحفظ.", "You can import your employees and locations using AI. You check and approve everything before it's saved.")],
     [icon('<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01M8 10h.01M12 10h.01M16 10h.01"/>'),
       t("حساب رصيد الإجازات", "Leave hours, calculated"),
       t("تراكم الإجازات محسوب من الحد القانوني الأدنى (4 أضعاف ساعات العمل الأسبوعية في السنة) كأداة مساعدة تضبطها أنت. وتبقى أنت المسؤول عن التطبيق الصحيح وقواعد الترحيل وانتهاء الرصيد.", "Holiday build-up calculated from the statutory minimum (4× the weekly hours per year), as a calculation aid you configure. You remain responsible for applying it correctly, including carry-over and expiry.")],

@@ -107,7 +107,7 @@ write("llms.txt", `# Rosterzo
 - Leave: accrual in hours calculated from the statutory minimum (4 x weekly hours per year) as a calculation aid, with requests and approvals. The employer configures it (extra weeks, adjustments) and remains responsible for applying the rules correctly, including carry-over and expiry.
 - Employee calendar: each employee can add their own shifts to Google, Apple or Outlook calendar with a subscribe link that updates itself, or download an .ics file.
 - Clocking: accurate clock-in and clock-out from the employee's phone, without extra hardware, with the company's approval before hours count.
-- Import: employees and locations from Excel/CSV or a pasted table, or using AI (Rosterzo's or the customer's own approved AI); every row is previewed and approved before anything is saved.
+- Import: employees and locations from Excel/CSV or a pasted table, or using AI; every row is previewed and approved before anything is saved.
 - Payment: no online checkout. After the 7-day trial the account is paused for editing until you subscribe; to subscribe, contact us and pay by bank transfer against an invoice.
 - Schedule as an image to share on WhatsApp.
 
