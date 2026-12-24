@@ -609,3 +609,25 @@ dl.company .pending { color: var(--muted); font-style: italic; }
 .adj.down { color: #b91c1c; }
 .g-cell.full .cnt { color: #15803d; }
 .cnt, .rt-cell small { color: #4a5468; }
+
+/* ---------- phone fixes (independent test, 24 Dec 2026) ----------
+   Inner-page headings must stay inside the dark header on narrow screens, long Dutch words
+   wrap instead of widening the page, and date fields (iOS Safari gives them a wide built-in
+   minimum) never push past the form's edge. */
+.page-head h1, .page-head .lead, .hero h1, .hero .lead { overflow-wrap: break-word; }
+.lead-form label { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.lead-form .two > * { min-width: 0; }
+.lead-form input:not([type=checkbox]), .lead-form select, .lead-form textarea { min-width: 0; max-width: 100%; }
+@supports (-webkit-touch-callout: none) { .lead-form input[type=date] { -webkit-appearance: none; appearance: none; display: block; min-height: 46px; line-height: 1.4; } }
+.lead-form input[type=date]::-webkit-date-and-time-value { text-align: start; }
+.foot-in > * { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .foot-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .page-head { padding: 40px 0 48px; }
+  .page-head h1 { font-size: clamp(27px, 7.6vw, 34px); line-height: 1.25; }
+  [dir=ltr] .page-head h1 { line-height: 1.18; }
+  .page-head .pill { max-width: 100%; white-space: normal; }
+}
+.extras { text-align: start; }
+.extras .pain-card svg { color: var(--blue); }
+@media (max-width: 800px) { .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .more-grid div { min-width: 0; overflow-wrap: anywhere; } }

@@ -36,7 +36,7 @@ export function home(lang) {
       id: "staff", tag: t("حساب لكل موظف", "Employee accounts"), demo: staffDemo(lang),
       title: t("كل موظف يرى جدوله على هاتفه. بلا صور ولا واتساب.", "Every employee sees their schedule on their phone. No photos, no WhatsApp."),
       text: t("ادعُ موظفيك برابط واحد، ويحصل كل منهم على حساب خاص. يفتحه من هاتفه فيرى شفتاته القادمة وساعاته في الشهر، ويحدد الأوقات التي لا يستطيع العمل فيها، وأنت توافق. لم تعد تصوّر الجدول وترسله في مجموعة واتساب.", "Invite your staff with one link and each gets their own account. They open it on their phone to see their upcoming shifts and monthly hours, and set the times they can't work, for you to approve. No more photographing the schedule and posting it in a WhatsApp group."),
-      points: [t("يرى الموظف شفتاته فقط، ولا يرى أي زميل", "Employees see only their own shifts, never anyone else's"), t("ساعات الشهر جاهزة عنده أسبوعًا بأسبوع", "Their monthly hours, week by week"), t("يطلب تغيير أوقات توفره، وأنت توافق أو ترفض", "They request availability changes; you approve or reject"), t("دعوة كل الموظفين برابط واحد", "Invite everyone with one link")],
+      points: [t("يرى الموظف شفتاته فقط، ولا يرى أي زميل", "Employees see only their own shifts, never anyone else's"), t("ساعات الشهر جاهزة عنده أسبوعًا بأسبوع", "Their monthly hours, week by week"), t("يطلب تغيير أوقات توفره، وأنت توافق أو ترفض", "They request availability changes; you approve or reject"), t("دعوة كل الموظفين برابط واحد", "Invite everyone with one link"), t("شفتاته في تقويم Google أو Apple أو Outlook، وتتحدّث وحدها", "Their shifts in their Google, Apple or Outlook calendar, updating by themselves")],
     },
     {
       id: "sync", tag: t("أينما كنت", "Everywhere"), demo: syncDemo(lang),
@@ -48,7 +48,6 @@ export function home(lang) {
 
   const more = [
     ["📤", t("الساعات المعتمدة إلى نظام الرواتب لديك (Nmbrs وLoket وAFAS وExact)", "Approved hours to your payroll system (Nmbrs, Loket, AFAS, Exact)")],
-    ["🌴", t("رصيد الإجازات بالساعات حسب القانون الهولندي", "Leave balances in hours, Dutch rules")],
     ["📷", t("صورة الجدول للطباعة أو المشاركة", "Schedule image to print or share")],
     ["📋", t("نسخ الأسبوع الماضي", "Copy last week")],
     ["🗓️", t("قالب ثابت لكل موقع", "Fixed weekly templates")],
@@ -57,6 +56,23 @@ export function home(lang) {
     ["🔢", t("عدد شفتات كل موظف في الأسبوع", "Weekly shift count per person")],
     ["🖨️", t("طباعة الجدول", "Print the schedule")],
     ["🌙", t("ربط شفت الليل بالصباح", "Night-to-morning continuity")],
+  ];
+
+  // Line icons (Lucide, ISC), drawn inline.
+  const icon = (paths) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const extras = [
+    [icon('<path d="M8 2v4M16 2v4M3 10h18"/><rect width="18" height="18" x="3" y="4" rx="2"/>'),
+      t("الشفتات في تقويم الموظف", "Shifts in their own calendar"),
+      t("يرى الموظف شفتاته في تقويم Google أو Apple أو Outlook. رابط اشتراك واحد يتحدّث تلقائيًا، أو ملف <bdi dir=\"ltr\">.ics</bdi> للتنزيل.", "Employees see their shifts in their Google, Apple or Outlook calendar. One subscribe link keeps it up to date, or they download an .ics file.")],
+    [icon('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+      t("تسجيل حضور دقيق دون أجهزة إضافية", "Accurate attendance, no extra hardware"),
+      t("يسجّل الموظف حضوره وانصرافه من هاتفه، وأنت تعتمد الساعات. لا جهاز تشتريه ولا تركيب.", "Employees clock in and out on their own phone, and you approve the hours. No time clock to buy or install.")],
+    [icon('<path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>'),
+      t("الاستيراد باستخدام الذكاء الاصطناعي", "Import using AI"),
+      t("أدخل موظفيك ومواقعك باستخدام الذكاء الاصطناعي الخاص بـ Rosterzo أو الأداة المعتمدة في شركتك. تراجع كل شيء وتوافق عليه قبل الحفظ.", "Bring in your employees and locations using Rosterzo's AI or your company's own approved AI. You check and approve everything before it's saved.")],
+    [icon('<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01M8 10h.01M12 10h.01M16 10h.01"/>'),
+      t("حساب رصيد الإجازات", "Leave hours, calculated"),
+      t("تراكم الإجازات محسوب من الحد القانوني الأدنى (4 أضعاف ساعات العمل الأسبوعية في السنة) كأداة مساعدة تضبطها أنت. وتبقى أنت المسؤول عن التطبيق الصحيح وقواعد الترحيل وانتهاء الرصيد.", "Holiday build-up calculated from the statutory minimum (4× the weekly hours per year), as a calculation aid you configure. You remain responsible for applying it correctly, including carry-over and expiry.")],
   ];
 
   return `
@@ -176,6 +192,8 @@ export function home(lang) {
       </div>
       <div class="feature-demo">${f.demo}</div>
     </div>`).join("")}
+
+    <div class="pain-grid four extras">${extras.map(([i, h, p]) => `<div class="pain-card">${i}<h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
 
     <div class="more">
       <h3>${t("وأيضًا…", "And also…")}</h3>

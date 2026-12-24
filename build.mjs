@@ -1,6 +1,6 @@
 // Builds the static site into dist/: Arabic at the root, English under /en/, Dutch under /nl/.
 // No dependencies — run with `node build.mjs`.
-import { mkdirSync, writeFileSync, cpSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { page, tr, logo, href, LANGS, missingNl } from "./src/layout.mjs";
 import { SITE_URL, APP_URL, DEMO_URL } from "./src/config.mjs";
@@ -87,7 +87,9 @@ if (missingNl.size) {
 cpSync("assets", join(out, "assets"), { recursive: true });
 write("assets/favicon.svg", logo(40).replace('class="logo-mark" width="40" height="40" ', 'xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ""));
 // Arabic lives at the root; /ar and /ar/... (typed or linked from elsewhere) go there.
-write("_redirects", "/ar / 301\n/ar/ / 301\n/ar/* /:splat 301\n");
+// The plural "uitzendbureaus" address (reported 404 in the 24 Dec 2026 test) goes to the real singular page.
+const plural = ["/nl/roostersoftware-uitzendbureaus", "/nl/roostersoftware-uitzendbureaus/"].map((p) => `${p} /nl/roostersoftware-uitzendbureau/ 301`);
+write("_redirects", ["/ar / 301", "/ar/ / 301", "/ar/* /:splat 301", ...plural].join("\n") + "\n");
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // A plain summary for AI assistants (llmstxt.org): what the product is, for whom, prices, links.
 write("llms.txt", `# Rosterzo
@@ -102,7 +104,10 @@ write("llms.txt", `# Rosterzo
 - Monthly hours per employee and per location, with Excel download; early/late hour corrections.
 - Employee accounts: each employee sees only their own shifts, monthly hours and availability on their phone, so the schedule no longer goes out as photos on WhatsApp.
 - Payroll export: approved hours (never amounts) to the customer's payroll system as a file for Nmbrs, Loket.nl, AFAS or Exact. Rosterzo does not run payroll, calculate tax or issue legal Dutch payslips (loonstroken); the employer can upload the official payslip PDFs from its payroll provider so each employee sees only their own.
-- Leave balances in hours under Dutch rules, with requests and approvals.
+- Leave: accrual in hours calculated from the statutory minimum (4 x weekly hours per year) as a calculation aid, with requests and approvals. The employer configures it (extra weeks, adjustments) and remains responsible for applying the rules correctly, including carry-over and expiry.
+- Employee calendar: each employee can add their own shifts to Google, Apple or Outlook calendar with a subscribe link that updates itself, or download an .ics file.
+- Clocking: accurate clock-in and clock-out from the employee's phone, without extra hardware, with the company's approval before hours count.
+- Import: employees and locations from Excel/CSV or a pasted table, or using AI (Rosterzo's or the customer's own approved AI); every row is previewed and approved before anything is saved.
 - Payment: no online checkout. After the 7-day trial the account is paused for editing until you subscribe; to subscribe, contact us and pay by bank transfer against an invoice.
 - Schedule as an image to share on WhatsApp.
 
@@ -122,6 +127,10 @@ write("llms.txt", `# Rosterzo
 - [Free Excel shift schedule template](${SITE_URL}/en/template/)
 - [Contact](${SITE_URL}/en/contact/)
 `);
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...routes.flatMap((r) => LANGS.map((l) => href(l, r.path))), ...SECTORS.map((s) => "/nl" + sectorPath(s))].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+const sitemapPaths = [...routes.flatMap((r) => LANGS.map((l) => href(l, r.path))), ...SECTORS.map((s) => "/nl" + sectorPath(s))];
+// Every sitemap address must be a page this build wrote (a 404 in the sitemap fails the build).
+const missingPages = sitemapPaths.filter((p) => !existsSync(join(out, p, "index.html")));
+if (missingPages.length) throw new Error("sitemap.xml lists pages that were not built:\n" + missingPages.join("\n"));
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("_headers", `/assets/*\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n`);
 console.log("built", routes.length * LANGS.length + LANGS.length + SECTORS.length, "pages into", out);
