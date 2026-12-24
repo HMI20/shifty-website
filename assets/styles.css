@@ -620,6 +620,8 @@ dl.company .pending { color: var(--muted); font-style: italic; }
 .lead-form input:not([type=checkbox]), .lead-form select, .lead-form textarea { min-width: 0; max-width: 100%; }
 @supports (-webkit-touch-callout: none) { .lead-form input[type=date] { -webkit-appearance: none; appearance: none; display: block; min-height: 46px; line-height: 1.4; } }
 .lead-form input[type=date]::-webkit-date-and-time-value { text-align: start; }
+/* "24 Dec 2026" on an Arabic page keeps its own reading order. */
+[dir=rtl] .lead-form input[type=date]::-webkit-date-and-time-value { unicode-bidi: plaintext; text-align: right; }
 .foot-in > * { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 700px) { .foot-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
