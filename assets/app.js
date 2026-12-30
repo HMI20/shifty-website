@@ -79,6 +79,7 @@
         : (small ? `Rosterzo for one location (up to 10 employees) is ${money(cost)}/month` : `Rosterzo for ${v.employees} employees is ${money(cost)}/month`) + (x >= 1 ? ` — you'd save about ${x}× the cost.` : ".");
     };
     roi.addEventListener("input", update);
+    roi.addEventListener("submit", (e) => e.preventDefault()); // Enter in a field must not reload the page
     update();
   }
 
@@ -113,7 +114,7 @@
         const token = checked ? (form.elements["cf-turnstile-response"]?.value ?? "") : "";
         if (checked && !token) { btn.disabled = false; return say("invalid", "err"); }
         const res = checked
-          ? await fetch(checked, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, token }) })
+          ? await fetch(checked, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, token, website: form.website.value }) })
           : await fetch(form.dataset.url, {
             method: "POST",
             headers: { apikey: form.dataset.key, "Content-Type": "application/json", Prefer: "return=minimal" },

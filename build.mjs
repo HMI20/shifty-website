@@ -2,8 +2,10 @@
 // No dependencies — run with `node build.mjs`.
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { page, tr, logo, href, LANGS, missingNl } from "./src/layout.mjs";
-import { SITE_URL, APP_URL, DEMO_URL } from "./src/config.mjs";
+import { page, tr, logo, href, LANGS, missingNl, monitorScript } from "./src/layout.mjs";
+import { SITE_URL, APP_URL, DEMO_URL, SUPABASE_URL, SENTRY_DSN, TURNSTILE_SITE_KEY } from "./src/config.mjs";
+import { siteHeaders } from "./src/headers.mjs";
+import { checkLinks, checkLeftovers } from "./tools/check-dist.mjs";
 import { faqList } from "./src/faq.mjs";
 import { PRICE, SMALL_PRICE, YEARLY_FIRST_YEAR_DISCOUNT } from "./src/plans.mjs";
 import { SECTORS, sectorPath, sectorPage, sectorFaqLd } from "./src/sectors.mjs";
@@ -89,7 +91,10 @@ write("assets/favicon.svg", logo(40).replace('class="logo-mark" width="40" heigh
 // Arabic lives at the root; /ar and /ar/... (typed or linked from elsewhere) go there.
 // The plural "uitzendbureaus" address (reported 404 in the 24 Dec 2026 test) goes to the real singular page.
 const plural = ["/nl/roostersoftware-uitzendbureaus", "/nl/roostersoftware-uitzendbureaus/"].map((p) => `${p} /nl/roostersoftware-uitzendbureau/ 301`);
-write("_redirects", ["/ar / 301", "/ar/ / 301", "/ar/* /:splat 301", ...plural].join("\n") + "\n");
+// The template page was reported as /excel-template (404) in the 30 Dec 2026 test; the page is /template/.
+const oldTemplate = LANGS.flatMap((l) => ["", "/"].map((end) => `${href(l, "/excel-template")}${end} ${href(l, "/template/")} 301`));
+const redirects = ["/ar / 301", "/ar/ / 301", ...["", "/"].map((end) => `/ar/excel-template${end} /template/ 301`), "/ar/* /:splat 301", ...plural, ...oldTemplate];
+write("_redirects", redirects.join("\n") + "\n");
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // A plain summary for AI assistants (llmstxt.org): what the product is, for whom, prices, links.
 write("llms.txt", `# Rosterzo
@@ -132,5 +137,13 @@ const sitemapPaths = [...routes.flatMap((r) => LANGS.map((l) => href(l, r.path))
 const missingPages = sitemapPaths.filter((p) => !existsSync(join(out, p, "index.html")));
 if (missingPages.length) throw new Error("sitemap.xml lists pages that were not built:\n" + missingPages.join("\n"));
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
-write("_headers", `/assets/*\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n`);
+write("_headers", siteHeaders({ supabaseUrl: SUPABASE_URL, sentryDsn: SENTRY_DSN, turnstile: !!TURNSTILE_SITE_KEY, inlineScripts: SENTRY_DSN ? [monitorScript(SENTRY_DSN)] : [] }));
+
+// The finished files: every link inside the site must lead to a page or file that was built,
+// nothing may rely on an inline script or handler (the policy above blocks them), and nothing
+// private or left over may be published. Any of these fails the build.
+{
+  const problems = [...checkLinks(out, redirects), ...checkLeftovers(out)];
+  if (problems.length) throw new Error("dist/:\n" + problems.join("\n"));
+}
 console.log("built", routes.length * LANGS.length + LANGS.length + SECTORS.length, "pages into", out);

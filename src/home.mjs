@@ -229,7 +229,7 @@ export function home(lang) {
       <h2 class="sec-title">${t("احسب كم ستوفّر", "See how much you'd save")}</h2>
       <p>${t("حرّك الأرقام بما يناسب شركتك. هذا تقدير تقريبي مبني على افتراض (وقت أقل بنحو 70% لإعداد الجداول ومتابعة الساعات)، وليس نتيجة مقاسة.", "Adjust to match your agency. This is a rough estimate built on an assumption (about 70% less time on schedules and hours), not a measured result.")}</p>
     </div>
-    <form class="roi-card" data-roi onsubmit="return false">
+    <form class="roi-card" data-roi>
       <label>${t("عدد الموظفين", "Employees")} <output data-out="employees">25</output><input type="range" name="employees" min="1" max="200" value="25"></label>
       <label>${t("ساعات إعداد الجداول في الأسبوع", "Hours spent scheduling per week")} <output data-out="hours">8</output><input type="range" name="hours" min="1" max="40" value="8"></label>
       <label>${t("تكلفة ساعة الموظف الإداري (€)", "Admin hourly cost (€)")} <output data-out="rate">25</output><input type="range" name="rate" min="10" max="60" step="5" value="25"></label>
