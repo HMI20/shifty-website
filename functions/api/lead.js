@@ -4,7 +4,8 @@
 // Turnstile switched on (TURNSTILE_SITE_KEY at build time), the forms post here instead of
 // straight to the database. This function checks the Turnstile token with Cloudflare, and
 // stores the lead through lead_submit() (the app's migration 0042), which refuses more than
-// 5 messages an hour from one address. After 0042 this is the only way into `leads`.
+// 5 messages an hour from one address (the count starts again at midnight UTC, with the new
+// hash). After 0043 this is the only way into `leads`.
 //
 // The visitor's IP address is never stored: the database gets a keyed hash of it that is
 // different every day, and drops it after a day. (An IPv6 visitor counts per /64 network,

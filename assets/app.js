@@ -126,6 +126,7 @@
         const dl = $(".dl-link", form);
         if (dl) { dl.href = form.dataset.download; dl.hidden = false; }
       } catch {
+        window.turnstile?.reset(); // a token works once: get a new one for the next try
         btn.disabled = false;
         say("err", "err");
       }
